@@ -233,7 +233,7 @@ ol.steps li::marker{color:var(--accent);font-weight:600}
 .iv-hero .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted)}
 .iv-hero .meta b{color:var(--ink);font-weight:500}
 .iv-cd{text-align:center;background:var(--accent-soft);color:var(--accent);border-radius:8px;padding:10px 16px;min-width:9em}
-.iv-cd .mono{display:block;font-size:28px;font-weight:600;line-height:1.1}
+.iv-cd>span{display:block;font-size:24px;font-weight:600;line-height:1.2}
 .iv-cd small{font-size:12px}
 .fill{background:var(--warn-soft);color:var(--warn);border-radius:3px;padding:0 4px;font-style:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .script{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:14.5px;line-height:1.85;display:flex;flex-direction:column;gap:8px}
@@ -319,6 +319,25 @@ details.qa.flash{animation:qaflash 1.8s ease}
 .sal-steps li::marker{color:var(--accent);font-weight:600}
 .sal-steps .say{margin:6px 0 0;border-left:3px solid var(--accent);background:var(--accent-soft);padding:8px 12px;border-radius:0 6px 6px 0;line-height:1.8}
 details.qa summary .hr{flex:none;font:600 11px var(--mono);padding:0 6px;border-radius:3px;background:var(--sunk);color:var(--muted)}
+.plan-prog{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:13.5px;color:var(--muted)}
+.plan-prog .pbar{flex:1;height:8px;border-radius:99px;background:var(--sunk);overflow:hidden}
+.plan-prog .pbar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s}
+.plan-prog b{color:var(--ink)}
+.plan-days{display:flex;flex-direction:column;gap:12px}
+.plan-day{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px 10px}
+.plan-day.done{border-color:var(--accent)}
+.plan-day header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.plan-day .dn{font:600 12.5px var(--mono);background:var(--accent);color:var(--accent-ink);padding:2px 9px;border-radius:4px}
+.plan-day h3{font-size:16px;margin:0}
+.plan-day .cnt{margin-left:auto;font:12.5px var(--mono);color:var(--muted)}
+.plan-day.done .cnt::before{content:"✓ ";color:var(--accent)}
+.plan-day .goal{margin:6px 0 6px;color:var(--muted);font-size:13.5px}
+ul.chk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+ul.chk label{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;margin:0 -8px;border-radius:6px;cursor:pointer;font-size:14px;line-height:1.6}
+ul.chk label:hover{background:var(--sunk)}
+ul.chk input{flex:none;width:17px;height:17px;margin:3px 0 0;accent-color:var(--accent);cursor:pointer}
+ul.chk input:checked+span{color:var(--faint);text-decoration:line-through}
+ul.chk .t{font:12px var(--mono);color:var(--faint);margin-left:6px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -339,7 +358,7 @@ details.qa summary .hr{flex:none;font:600 11px var(--mono);padding:0 6px;border-
   <button role="tab" id="tab-jobs" data-tab="jobs">岗位库<span class="n" id="tabN"></span></button>
   <button role="tab" id="tab-advice" data-tab="advice">建议和分析</button>
   <button role="tab" id="tab-switch" data-tab="switch">体制内外转换</button>
-  <button role="tab" id="tab-mindray" data-tab="mindray">迈瑞面试 <span class="n">11-30</span></button>
+  <button role="tab" id="tab-mindray" data-tab="mindray">迈瑞面试 <span class="n">下下周</span></button>
 </nav>
 
 <!-- 总览 -->
@@ -439,7 +458,7 @@ details.qa summary .hr{flex:none;font:600 11px var(--mono);padding:0 6px;border-
           <tr><td><button class="jlink" type="button" data-find="帝迈生物|高级临床开发工程师">帝迈 高级临床开发工程师（博士专场）</button></td><td class="mono">28–35K·14 薪</td><td>条件完全对得上，<b>12-31 截止</b></td></tr>
           <tr><td><button class="jlink" type="button" data-find="东阳光|医学经理">东阳光 医学经理</button></td><td class="mono">博士 33 万起</td><td>要求博士、临床方向，没写经验年限</td></tr>
           <tr><td><button class="jlink" type="button" data-find="华大|临床科研主管/经理（2027 届）">华大 临床科研主管/经理（27 届）</button></td><td class="mono">估约 18–32K</td><td>R/Python、科研设计、写论文，最贴她的能力</td></tr>
-          <tr><td><button class="jlink" type="button" data-find="迈瑞|PHD08">迈瑞 PHD08 临床工程师</button></td><td class="mono">估约 20–35K</td><td><b>已进入第一轮视频面试（推迟到 11-30 周一）</b>，准备稿见“迈瑞面试”标签</td></tr>
+          <tr><td><button class="jlink" type="button" data-find="迈瑞|PHD08">迈瑞 PHD08 临床工程师</button></td><td class="mono">估约 20–35K</td><td><b>已进入第一轮视频面试（再次改期，改到下下周）</b>，准备稿见“迈瑞面试”标签</td></tr>
           <tr><td><button class="jlink" type="button" data-find="中山康方|上市前医学经理">康方 上市前医学经理（中山）</button></td><td class="mono">15–20K</td><td>写明可以接受应届生</td></tr>
           <tr><td><button class="jlink" type="button" data-find="华润三九|医学联络经理">华润三九 医学联络经理</button></td><td class="mono">15–25K</td><td>招博士，有经验只是加分项</td></tr>
         </tbody>
@@ -576,14 +595,14 @@ details.qa summary .hr{flex:none;font:600 11px var(--mono);padding:0 6px;border-
       <div class="eyebrow">第一轮 · 在线视频面试（腾讯会议）</div>
       <h2>迈瑞医疗 PHD08 临床工程师（临床医学与检验医学方向）（博士）</h2>
       <div class="meta">
-        <span>面试日期 <b class="mono">11-30 周一</b>（原定 11-27，已推迟）</span>
+        <span>面试日期 <b>下下周</b>（原定 11-27、11-30，已两次改期）</span>
         <span>具体时刻 <b>以迈瑞最新邮件 / 短信为准</b></span>
         <span>职位编号 <b class="mono">J18906</b></span>
         <span>工作地点 <b>深圳 / 北京</b>（官网岗位页标注）</span>
       </div>
       <p class="lead" style="margin-top:8px">原邀约的规则：当天要先签到，签到后进入排队叫号，会议链接在叫号后通过短信和邮件发来。官网 FAQ：如果确实要改时间，至少提前半天发邮件到 <span class="mono">campus@mindray.com</span>。</p>
     </div>
-    <div class="iv-cd"><span class="mono" id="ivDays">–</span><small id="ivLabel">天后面试</small></div>
+    <div class="iv-cd"><span>下下周</span><small>先按 5 天计划学完</small></div>
   </div>
 
   <div class="iv-layout">
@@ -591,12 +610,14 @@ details.qa summary .hr{flex:none;font:600 11px var(--mono);padding:0 6px;border-
       <div class="toc-h">本页目录</div>
       <nav>
         <span class="toc-g">先看这里</span>
+        <a href="#iv-plan">5 天学习计划<em>勾选</em></a>
         <a href="#iv-brief">这一轮考什么</a>
         <a href="#iv-mj">往届面经汇总</a>
         <a href="#iv-etiquette">视频面试规矩</a>
         <span class="toc-g">读懂岗位和公司</span>
         <a href="#iv-job">岗位 JD 拆解</a>
         <a href="#iv-company">迈瑞速览</a>
+        <a href="#iv-new">新兴业务<em>新</em></a>
         <a href="#iv-ivd">IVD 速成</a>
         <span class="toc-g">她的素材</span>
         <a href="#iv-assets">王牌经历</a>
@@ -615,6 +636,76 @@ details.qa summary .hr{flex:none;font:600 11px var(--mono);padding:0 6px;border-
     </aside>
 
     <div class="iv-main">
+
+  <!-- 00 5 天学习计划 -->
+  <div id="iv-plan">
+    <div class="sec-h"><h2><span class="no">00</span>5 天学习计划</h2><p>每天约 3–4 小时。点链接跳到对应章节，学完一条勾一条</p></div>
+    <div class="plan-prog"><span>已完成 <b class="mono" id="planN">0</b> / <span class="mono" id="planTotal">0</span></span><span class="pbar"><i id="planBar"></i></span><button class="btn" type="button" id="planReset">清空勾选</button></div>
+    <div class="callout ok" style="margin-bottom:14px"><b>顺序的道理：</b>先弄懂“考什么、公司是干什么的”（第 1 天），再补最大的短板 IVD（第 2 天），然后准备自己的素材（第 3 天），把题练熟（第 4 天），最后整场模拟（第 5 天）。每天最后一条都是<b>合上网页、出声讲一遍</b>，讲得出来才算学会。</div>
+    <div class="plan-days">
+      <section class="plan-day">
+        <header><span class="dn">第 1 天</span><h3>读懂这一轮、这家公司、这个岗位</h3><span class="cnt"></span></header>
+        <p class="goal">目标：说得清一面考什么、迈瑞靠什么赚钱、临床工程师每天干什么。</p>
+        <ul class="chk">
+          <li><label><input type="checkbox" data-k="d1a"><span>读<a href="#iv-brief">这一轮考什么</a>和<a href="#iv-mj">往届面经汇总</a>，记住：专业面、约半小时、从“介绍课题”开始追问<span class="t">30 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d1b"><span>读<a href="#iv-job">岗位 JD 拆解</a>，JD 每一条都在右栏找到她的一件真事，对不上的标出来<span class="t">40 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d1c"><span>读<a href="#iv-company">迈瑞速览</a>，记住 4 个数：IVD 占 39%、海外占 53%、新兴业务 +20.5%、研发约占营收 10%<span class="t">40 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d1d"><span>读<a href="#iv-new">新兴业务</a>，重点看骨科和微创外科，写下自己和它们的 2 个结合点<span class="t">40 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d1e"><span>上<a href="https://www.mindray.com/cn" target="_blank" rel="noopener">迈瑞官网</a>，体外诊断和骨科产品页各翻 10 分钟，认识产品长什么样<span class="t">20 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d1f"><span>合上网页，出声讲 1 分钟：“迈瑞是一家什么公司，临床工程师做什么”<span class="t">10 分钟</span></span></label></li>
+        </ul>
+      </section>
+      <section class="plan-day">
+        <header><span class="dn">第 2 天</span><h3>补短板：IVD 和检验知识</h3><span class="cnt"></span></header>
+        <p class="goal">目标：被问到常见检验项目时，能说出“测什么、看什么病、怎么解读”。不求成为检验专家。</p>
+        <ul class="chk">
+          <li><label><input type="checkbox" data-k="d2a"><span><a href="#iv-ivd">IVD 速成</a>第一遍：血球、生化、免疫、凝血、尿液各测什么、对应什么病<span class="t">60 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d2b"><span>背熟<a href="#q-crp">CRP、PCT、SAA 的区别</a>（往届原题），能用自己的话讲出来<span class="t">30 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d2c"><span>弄懂方法学比对：回归看斜率和截距、Bland-Altman 看偏倚、重点看医学决定水平；记住“相关系数 r 高不等于结果一致”<span class="t">40 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d2d"><span>读问答库<a href="#qa-g3">专业类</a>的题，先看思路，再自己组织答案<span class="t">40 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d2e"><span>IVD 速成第二遍：只看表格里加粗的地方，把记不住的抄到一张纸上<span class="t">20 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d2f"><span>合上网页，任选 3 个检验指标，出声讲临床意义，用手机录音听一遍<span class="t">15 分钟</span></span></label></li>
+        </ul>
+      </section>
+      <section class="plan-day">
+        <header><span class="dn">第 3 天</span><h3>准备她自己的素材：经历、课题、自我介绍</h3><span class="cnt"></span></header>
+        <p class="goal">目标：自我介绍 1 分钟内说完；课题能讲给外行听懂；每件经历都能展开 2 分钟。</p>
+        <ul class="chk">
+          <li><label><input type="checkbox" data-k="d3a"><span>读<a href="#iv-assets">王牌经历</a>，每件按“结论 → 一件具体的事 → 结果 → 和岗位的关系”写一句话<span class="t">50 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d3b"><span>记住<a href="#iv-assets">诚实边界</a>里那几句不能说的话（论文分工、课题负责人、国际会议）<span class="t">10 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d3c"><span><a href="#iv-intro">自我介绍</a> 1 分钟版念 5 遍，最后一遍计时，控制在 60–70 秒<span class="t">30 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d3d"><span>准备 3 分钟版，再练<a href="#q-project">介绍博士课题</a>，讲到家人能听懂为止<span class="t">40 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d3e"><span>简历上每个工具名、每个数字（38 例、104,964 个细胞、IF）都过一遍，确保被问到能展开<span class="t">20 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d3f"><span>对着手机录一遍自我介绍和课题介绍，回看语速、眼神、口头禅<span class="t">20 分钟</span></span></label></li>
+        </ul>
+      </section>
+      <section class="plan-day">
+        <header><span class="dn">第 4 天</span><h3>问答库全过一遍，定下薪资和城市的说法</h3><span class="cnt"></span></header>
+        <p class="goal">目标：标“高频”的题全部出声答过；条件类问题的答案提前定好，面试时不犹豫。</p>
+        <ul class="chk">
+          <li><label><input type="checkbox" data-k="d4a"><span><a href="#qa-g1">动机类</a>和<a href="#qa-g2">经历类</a>：高频题每题出声答一遍，每题 1–2 分钟<span class="t">50 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d4b"><span><a href="#qa-g4">情景类</a>和<a href="#qa-g6">短板类</a>：先看思路，再用她自己的经历答<span class="t">40 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d4c"><span><a href="#qa-g5">条件类</a>：城市、手上 offer、职业规划，把答案定下来；黄色部分由她本人补齐<span class="t">30 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d4d"><span>登录迈瑞校招个人中心，确认投递时选的意向城市，<a href="#q-hometown">城市回答</a>要和它一致<span class="t">5 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d4e"><span><a href="#iv-salary">期望薪资专项</a>：三步法背熟，HR 追问对练出声 3 遍<span class="t">40 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d4f"><span>点问答库的“随机抽一题”，连抽 5 题，不看答案直接答<span class="t">20 分钟</span></span></label></li>
+        </ul>
+      </section>
+      <section class="plan-day">
+        <header><span class="dn">第 5 天</span><h3>整场模拟 + 查漏补缺</h3><span class="cnt"></span></header>
+        <p class="goal">目标：完整走一遍 30 分钟的面试，把卡壳的地方补上。</p>
+        <ul class="chk">
+          <li><label><input type="checkbox" data-k="d5a"><span>读<a href="#iv-etiquette">视频面试规矩</a>，用腾讯会议实测摄像头、耳机、网络、光线和背景<span class="t">30 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d5b"><span>从<a href="#iv-ask">反问面试官</a>里挑好 2–3 个问题，写在便签上<span class="t">10 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d5c"><span>请家人或朋友当面试官，按“自我介绍 → 课题 → 2 道专业题 → 城市和薪资 → 反问”完整模拟一次，全程录屏<span class="t">40 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d5d"><span>看回放，记下卡壳或说超时的题，回到对应章节补<span class="t">40 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d5e"><span>最后过一遍：迈瑞 4 个数、新兴业务 2 个结合点、CRP / PCT / SAA<span class="t">20 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="d5f"><span>第二次模拟（可以换个人），只练前 10 分钟：开场、自我介绍、课题<span class="t">20 分钟</span></span></label></li>
+        </ul>
+      </section>
+    </div>
+    <p class="note2" style="margin-top:10px">5 天学完后到面试前：每天点“随机抽一题”练 3 题，再看一遍 IVD 速成的表格。面试前一天只看自我介绍、薪资话术和反问，早点睡。勾选记录只保存在当前这台设备的浏览器里。</p>
+  </div>
 
   <!-- 01 这一轮考什么 -->
   <div id="iv-brief">
@@ -768,9 +859,59 @@ details.qa summary .hr{flex:none;font:600 11px var(--mono);padding:0 6px;border-
     <div class="callout" style="margin-top:14px"><b>可以自然带出的一句话：</b>“我了解到迈瑞的 IVD 已经是第一大业务，今年国际免疫增长超过 30%，又收购了 DiaSys 做海外本地化。产品要进入更多国家和更高端的医院，需要大量高质量的临床证据，我觉得临床工程师在这个阶段特别关键，这也是我想来的原因。”</div>
   </div>
 
-  <!-- 06 IVD 速成 -->
+  <!-- 06 新兴业务 -->
+  <div id="iv-new">
+    <div class="sec-h"><h2><span class="no">06</span>新兴业务：微创外科、微创介入、骨科、动物医疗</h2><p>她的运动医学背景离这块更近。数据来自 2025 年报、2026 年三季报报道和迈瑞官网产品页</p></div>
+    <div class="callout"><b>先摆正位置：</b>这次面的 PHD08 在 <b>IVD 线</b>，一面主考 IVD 和临床研究，新兴业务是<b>加分项</b>。学它有三个用处：① 回答“为什么选迈瑞”“了解迈瑞哪些业务”时多一层；② 面试官提出调岗、或问“对其他方向有没有兴趣”时接得住；③ 让面试官看到她对整个公司有了解。<b>不要</b>在一面主动说“我其实更想做骨科”，面试官会担心她不想做 IVD。</div>
+    <div class="kpis" style="margin-top:14px">
+      <div><span class="mono">53.8 亿</span><small>2025 年新兴业务收入，增长 38.9%，占全公司约 16%</small></div>
+      <div><span class="mono">47.4 亿</span><small>2026 前三季度，增长 20.5%，占比升到约 17%</small></div>
+      <div><span class="mono">20%+</span><small>微创外科、微创介入今年前三季度的增速</small></div>
+      <div><span class="mono">40%+</span><small>动物医疗今年在欧美的收入增速</small></div>
+    </div>
+    <p class="lead">公司其他三条线（IVD、监护、影像）是老业务，2025 年国内受集采和医保改革拖累；新兴业务是<b>增长最快的一块</b>，管理层把它和 IVD 一起定为国内中长期增长的主要动力。</p>
+    <div class="tbl" style="margin-top:14px"><table>
+      <thead><tr><th style="width:7em">业务</th><th>做什么</th><th>最近的进展</th><th>和她的关系</th></tr></thead>
+      <tbody>
+        <tr><td><b>骨科</b><br><span class="note2">← 和她最近</span></td><td>官网分四块：<b>创伤</b>（接骨板、髓内钉、空心钉、外固定架）、<b>脊柱</b>（颈椎前路钉板、胸腰椎后路固定、微创脊柱、椎间融合器）、<b>关节</b>（髋、膝的初次置换和翻修）、<b>生物材料</b>（多孔生物陶瓷人工骨、封闭负压引流）</td><td>起点是收购武汉德骼拜尔（媒体报道为 2012–2013 年）。创伤产品在 2021 年骨科创伤耗材省际联盟集采中三个包都以 A 组中标。人工关节、脊柱已进入国家组织集采。财报没有单独披露骨科收入，媒体评价发展比较平稳</td><td>运动医学是骨科的亚专科。她做前交叉韧带（ACL）和骨腱界面，懂膝关节解剖、重建手术和术后康复（参编运动处方专著）。<span class="fill">官网没查到迈瑞的运动医学产品（锚钉、关节镜），面试里不要说“迈瑞的运动医学产品”</span></td></tr>
+        <tr><td><b>微创外科</b></td><td>腔镜（硬镜）摄像系统、能量平台（超声刀等）、吻合器等手术器械，用在普外、胸外、妇科、泌尿等科室</td><td>2025 年超声刀在 14 个省 272 家医院中标（三甲以上超过 70%），吻合器在 7 省联盟集采全线中标；年报说要整合腔镜、能量平台和器械<b>做手术机器人</b>。2026 年三季度推出 4K 荧光开放外视镜、UBS500 超声骨组织手术设备</td><td>实习时见过腔镜手术；ACL 重建是关节镜下手术，“镜下微创”的思路相通。UBS500 是切骨头用的超声设备，和骨科手术直接相关</td></tr>
+        <tr><td><b>微创介入</b><br><span class="note2">控股惠泰医疗</span></td><td>心脏<b>电生理</b>（房颤等心律失常的标测和消融）、冠脉通路、外周血管介入，最近还扩到泌尿介入耗材</td><td>2024 年收购惠泰约 21% 股份成为控股股东，2025-09 增持到 26.54%。惠泰 2026 前三季度营收 23.6 亿，增长 26.3%，净利润 8.2 亿，增长 31.3%。三维房颤 <b>PFA</b>（脉冲场消融）和 RFA（射频消融）系统及耗材已获国家药监局批准</td><td>离她最远，知道 PFA 是什么即可（见下）</td></tr>
+        <tr><td><b>动物医疗</b></td><td>把人用的监护、麻醉、超声、血球 / 生化等技术做成兽用版，卖给宠物医院和兽医</td><td>约 80% 收入来自海外；2026 前三季度欧美收入增长超过 40%</td><td>关系较远。可以注意到：动物检验也是 IVD，技术是通用的</td></tr>
+      </tbody>
+    </table></div>
+    <div class="lessons" style="margin-top:16px">
+      <div><h3>骨科：要学的（优先）</h3><ul>
+        <li><b>器械临床评价怎么做</b>：骨科植入物多数走“同品种比对”（拿已上市的同类产品对比，用文献和临床数据证明等同），创新产品才需要做临床试验。这和她要做的临床工程师工作是一回事。</li>
+        <li><b>常用疗效评分</b>：膝关节 Lysholm、IKDC、KSS，髋关节 Harris。她做运动医学应该熟悉前两个，面试时可以说“我做研究时用过 Lysholm 和 IKDC 评分随访”（<span class="fill">先确认她真用过</span>）。</li>
+        <li><b>集采后怎么竞争</b>：关节、脊柱、创伤都集采过，价格降了很多，厂家比的是质量、全系列产品、手术工具配套、医生培训和<b>临床证据</b>。</li>
+        <li><b>髋膝置换基础</b>：适应证（骨关节炎、股骨头坏死等）、假体类型（骨水泥 / 非骨水泥）、翻修的常见原因（松动、感染、磨损）。迈瑞官网提到的“陶瓷”“高交联聚乙烯”就是减少磨损的材料。</li>
+      </ul></div>
+      <div><h3>微创外科和介入：知道就行</h3><ul>
+        <li><b>腔镜系统</b>由镜头、摄像主机、光源、气腹机组成；<b>4K</b> 是更清楚，<b>3D</b> 有立体感，<b>荧光</b>是注射 ICG（吲哚菁绿）后能看到胆管、淋巴结和血流。</li>
+        <li><b>超声刀</b>：靠高频振动同时切割和凝血，烟雾少、热损伤小，是腹腔镜手术最常用的能量器械。<b>吻合器</b>：一次完成切断和缝合，用于胃肠吻合。</li>
+        <li><b>PFA 和 RFA</b>：都是治房颤的消融。RFA 用射频加热，PFA 用高压短脉冲电场在心肌细胞膜上“打孔”，对心肌更有选择性，对食管、神经的损伤更少，手术更快，是近两年电生理最热的方向。</li>
+        <li><b>手术机器人</b>：迈瑞只说了要做，还没有上市时间，被问到就说“看到年报里提到了这个方向”。</li>
+      </ul></div>
+    </div>
+    <h3 style="font-size:16px;margin:18px 0 8px">面试里怎么用</h3>
+    <details class="qa"><summary>回答“为什么选迈瑞”时，加一句新兴业务</summary><div class="a">
+      <p class="say">“……另外，迈瑞的新兴业务这两年增长很快，今年前三季度增长 20% 以上，骨科、微创外科都和我运动医学的背景很近。我很看好迈瑞从检验到手术、从设备到耗材的整体布局，在这里成长空间会更大。”</p>
+      <p class="dont">只加一句，然后回到 IVD 和临床研究，不要展开成“我更喜欢骨科”。</p>
+    </div></details>
+    <details class="qa"><summary>面试官问：“你是运动医学背景，有没有考虑过骨科方向的岗位？”</summary><div class="a">
+      <p class="why">考察：她到底想做什么，会不会进来以后很快想转岗。</p>
+      <p class="say">“有关注。我对膝关节、韧带损伤和术后康复比较熟，如果以后公司骨科产品需要临床评价方面的支持，我很愿意参与。但这次我首先应聘的是 IVD 临床工程师，因为我最看重的是做临床研究、和医院合作这件事本身，这在 IVD 线最核心。检验知识我已经在系统补了。”</p>
+      <p class="dont">如果面试官明确说“可以推荐你去骨科 / 微创外科的岗位”，可以表示愿意了解，再问清楚岗位内容，不用当场拒绝。</p>
+    </div></details>
+    <details class="qa"><summary>面试官问：“迈瑞最近有什么动态你关注过？”</summary><div class="a">
+      <p class="say">可以说两件：一是 IVD 的国际免疫增长超过 30%、收购 DiaSys 做海外本地化；二是新兴业务，比如控股惠泰之后，房颤的 PFA 消融系统获批了，微创外科在规划手术机器人。最后落到 IVD：“这些都说明迈瑞在往更高端、更全球化走，临床证据会越来越重要。”</p>
+    </div></details>
+    <div class="callout warn" style="margin-top:12px"><b>注意：</b>新兴业务的数字记不准就说“20% 以上”“增长很快”，不要报错数。骨科没有公开的单独收入，不要说“骨科增长多少”。想问新兴业务的岗位机会，<b>留到 HR 面或二面以后</b>再问，一面的反问还是围绕 IVD 岗位。</div>
+  </div>
+
+  <!-- 07 IVD 速成 -->
   <div id="iv-ivd">
-    <div class="sec-h"><h2><span class="no">06</span>IVD 速成</h2><p>她最大的短板。目标不是变成检验专家，而是被问到时能说出“是什么、看什么病、怎么解读”</p></div>
+    <div class="sec-h"><h2><span class="no">07</span>IVD 速成</h2><p>她最大的短板。目标不是变成检验专家，而是被问到时能说出“是什么、看什么病、怎么解读”</p></div>
     <div class="tbl"><table>
       <thead><tr><th style="width:7em">类别</th><th>常见项目</th><th>临床意义（一句话）</th></tr></thead>
       <tbody>
@@ -805,9 +946,9 @@ details.qa summary .hr{flex:none;font:600 11px var(--mono);padding:0 6px;border-
     </div>
   </div>
 
-  <!-- 07 王牌经历 -->
+  <!-- 08 王牌经历 -->
   <div id="iv-assets">
-    <div class="sec-h"><h2><span class="no">07</span>她的王牌经历</h2><p>来自最新的个人经历资料库（11-26 版）。每道题都从这里挑一件真事来讲</p></div>
+    <div class="sec-h"><h2><span class="no">08</span>她的王牌经历</h2><p>来自最新的个人经历资料库（11-26 版）。每道题都从这里挑一件真事来讲</p></div>
     <div class="callout ok"><b>一句话定位：</b>懂临床（八年制 + 执业医师资格），做过临床研究执行（ChiCTR 注册研究 + 38 例队列），能独立分析数据（10 万多个细胞的单细胞数据），能对临床专家讲清楚（学术年会口头报告 + 约 10 场会议汇报 PPT）。</div>
     <div class="assets">
       <article>
@@ -898,9 +1039,9 @@ details.qa summary .hr{flex:none;font:600 11px var(--mono);padding:0 6px;border-
     </div>
   </div>
 
-  <!-- 08 自我介绍 -->
+  <!-- 09 自我介绍 -->
   <div id="iv-intro">
-    <div class="sec-h"><h2><span class="no">08</span>自我介绍</h2><p>开场几乎一定会被要求。已按资料库填好真实信息，念熟，不要背得像念稿</p></div>
+    <div class="sec-h"><h2><span class="no">09</span>自我介绍</h2><p>开场几乎一定会被要求。已按资料库填好真实信息，念熟，不要背得像念稿</p></div>
     <div class="script">
       <span class="tag">1 分钟版（约 330 字，默认用这个）</span>
       <p>面试官您好，我叫<span class="fill">〔姓名〕</span>，中南大学湘雅医学院临床医学八年制，今年 8 月获得临床医学博士学位，方向是运动医学，已取得执业医师资格。</p>
@@ -922,9 +1063,9 @@ details.qa summary .hr{flex:none;font:600 11px var(--mono);padding:0 6px;border-
     </div>
   </div>
 
-  <!-- 09 问答库 -->
+  <!-- 10 问答库 -->
   <div id="iv-qa">
-    <div class="sec-h"><h2><span class="no">09</span>问答库</h2><p>标<span class="pill hard" style="font-size:11px;padding:0 6px">高频</span>的优先练。参考答法已经换成她的真实经历，<span class="fill">黄色</span>部分要她本人补</p></div>
+    <div class="sec-h"><h2><span class="no">10</span>问答库</h2><p>标<span class="pill hard" style="font-size:11px;padding:0 6px">高频</span>的优先练。参考答法已经换成她的真实经历，<span class="fill">黄色</span>部分要她本人补</p></div>
     <div class="qa-tools">
       <button class="btn" type="button" id="qaRandom">随机抽一题</button>
       <button class="btn" type="button" id="qaOpenAll">全部展开</button>
@@ -1141,9 +1282,9 @@ details.qa summary .hr{flex:none;font:600 11px var(--mono);padding:0 6px;border-
     </div>
   </div>
 
-  <!-- 10 期望薪资专项 -->
+  <!-- 11 期望薪资专项 -->
   <div id="iv-salary">
-    <div class="sec-h"><h2><span class="no">10</span>期望薪资专项训练</h2><p>第一轮就可能问。按三步走回答，追问对练至少出声练三遍</p></div>
+    <div class="sec-h"><h2><span class="no">11</span>期望薪资专项训练</h2><p>第一轮就可能问。按三步走回答，追问对练至少出声练三遍</p></div>
     <div class="sal-nums">
       <div class="say-num"><small>开口区间（说出口）</small><span class="mono">30–35 万</span><small>税前年包；按月说是 2.2–2.5 万</small></div>
       <div><small>心里目标</small><span class="mono">≈30 万</span><small>拿到这个数就可以签</small></div>
@@ -1223,9 +1364,9 @@ details.qa summary .hr{flex:none;font:600 11px var(--mono);padding:0 6px;border-
     </div>
   </div>
 
-  <!-- 11 反问面试官 -->
+  <!-- 12 反问面试官 -->
   <div id="iv-ask">
-    <div class="sec-h"><h2><span class="no">11</span>反问面试官</h2><p>最后一定会问“你有什么问题吗”，<b>不要说“没有”</b>。挑 2–3 个</p></div>
+    <div class="sec-h"><h2><span class="no">12</span>反问面试官</h2><p>最后一定会问“你有什么问题吗”，<b>不要说“没有”</b>。挑 2–3 个</p></div>
     <div class="lessons">
       <div><h3>适合专业面问的</h3><ul>
         <li>这个岗位目前主要负责哪条产品线？血球、生化还是免疫？</li>
@@ -1324,7 +1465,7 @@ const J=[
 /* ---------- 大厂官网 首推 ---------- */
 {g:'web',t:1,co:'华大',job:'临床科研主管/经理（2027 届）',city:'深圳',ch:'校招',req:'医学、生物相关硕士以上；英语好；R/Python/SQL 做数据清洗、统计建模、可视化，RedCap / CDISC 优先，懂 AI 加分。职责：临床科研课题顶层设计、方案、论文投稿、基金申报，和三甲医院 PI 合作',fit:'最对口：临床 + 组学分析 + R/Python + 论文写作，全部用得上',pay:"约 18–32K/月（参考）",paySrc:"华大同类社招岗 18–23K；职友集华大博士均值约 32K",payUrl:"https://www.jobui.com/company/12615994/salary/edu4/",dl:"招满即止",dlNote:"官网 11-22 核实：仍在招（11-06 更新）",note:"在华大校招官网 genomics.zhiye.com/campus 搜岗位编号 J28952 投递，或走公众号。华大要求“毕业后没有全职工作经历”，入职别处前先投。",tel:["公众号：华大集团招聘BGIRecruiting"],src:''},
 {g:'web',t:1,co:'华大',job:'临床科研经理（心脑血管 / 肿瘤）',city:'深圳',ch:'校招',req:'博士；2 年以上科研项目经验（博士期间的也算）；一作或共一的高水平论文；多组学分析优先',fit:'博士期间的课题和两篇共一可以直接对上',pay:"约 18–32K/月（参考）",paySrc:"华大同类社招岗 18–23K；职友集华大博士均值约 32K",payUrl:"https://www.jobui.com/company/12615994/salary/edu4/",dl:"招满即止",dlNote:"官网 11-22 核实：仍在招（11-06 更新）",note:"在华大校招官网 genomics.zhiye.com/campus 搜岗位编号 J28944 投递，或走公众号。华大要求“毕业后没有全职工作经历”，入职别处前先投。",tel:["公众号：华大集团招聘BGIRecruiting"],src:''},
-{g:'web',t:1,co:'迈瑞',job:'PHD08 临床工程师（临床医学与检验医学方向）（博士）',city:'深圳',ch:'2027 届博士专招',req:'博士，临床 / 检验 / 基础医学；英语好；熟悉常见病诊疗和检验项目的临床应用；了解医学统计。职责：IVD 产品的临床需求、产品开发、临床性能评价（注册临床）',fit:'临床医学博士直接对口',gap:'方向是 IVD，不是骨科',pay:"约 20–35K/月（参考）",paySrc:"职友集：迈瑞临床工程师 20–30K 占 69%，迈瑞博士均值 31.8K",payUrl:"https://www.jobui.com/company/7655/salary/j/linchuanggongchengshi/",dl:"秋招批次已过",dlNote:"已投递，第一轮视频面试 11-30（周一）",src:''},
+{g:'web',t:1,co:'迈瑞',job:'PHD08 临床工程师（临床医学与检验医学方向）（博士）',city:'深圳',ch:'2027 届博士专招',req:'博士，临床 / 检验 / 基础医学；英语好；熟悉常见病诊疗和检验项目的临床应用；了解医学统计。职责：IVD 产品的临床需求、产品开发、临床性能评价（注册临床）',fit:'临床医学博士直接对口',gap:'方向是 IVD，不是骨科',pay:"约 20–35K/月（参考）",paySrc:"职友集：迈瑞临床工程师 20–30K 占 69%，迈瑞博士均值 31.8K",payUrl:"https://www.jobui.com/company/7655/salary/j/linchuanggongchengshi/",dl:"秋招批次已过",dlNote:"已投递，第一轮视频面试改到下下周",src:''},
 {g:'web',t:1,co:'迈瑞',job:'PHD10 学术专员（超声影像产品）（博士）',city:'深圳',ch:'2027 届博士专招',req:'博士，临床医学 / 医学影像；科研方法学扎实；能和临床专家合作',fit:'肌骨超声在运动医学里常用，可以作为切入点',gap:'偏学术推广和临床研究',pay:"约 25–35K/月（参考）",paySrc:"职友集：迈瑞博士月薪均值 31.8K",payUrl:"https://www.jobui.com/company/7655/salary/boshi/",dl:"秋招批次已过",dlNote:"博士优招网申 10-21 截止，但官网 11-22 岗位仍挂着：直接投或找 HR 问",note:"在 career.mindray.com/campus/jobs 搜 J18922 投递。博士优招批次 10-21 已截止，但岗位还挂着，投之前先发邮件问。",tel:["校招邮箱 campus@mindray.com", "公众号：迈瑞招聘"],src:''},
 {g:'web',t:1,co:'东阳光',job:'医学经理',city:'东莞',ch:'官网',req:'博士，临床方向；熟悉 GCP 和临床试验流程，有医学写作或临床研究经验优先；CET-6',fit:'没写经验年限',gap:'要补 GCP 证书；官网未标地点（集团总部在东莞），要问',pay:"博士年薪 33 万起",paySrc:"东阳光集团 2026 届校招简章（博士标准年薪）；东莞另有博士人才补贴",payUrl:"https://yjsc.hunnu.edu.cn/__local/7/BD/6E/FFAC9099D62F143629AA20B657E_4AD7E727_97928.pdf",dl:"招满即止",dlNote:"官网 11-22 核实：仍在招（9-03 更新）",src:''},
 {g:'web',t:1,co:'新产业',job:'临床研究经理',city:'深圳',ch:'官网',req:'博士，临床 / 医学 / 检验 / 生物；数据分析。职责：临床试验方案设计、数据分析、写临床研究报告和论文、专家关系、培训',fit:'和她做过的事高度一致',gap:'要能长期出差',pay:"约 25–30K/月（参考）",paySrc:"职友集：新产业博士月薪均值约 28K",payUrl:"https://www.jobui.com/company/10624617/salary/",dl:"招满即止",dlNote:"官网还挂着，但是 2023-08 发布的老岗位，先问是否真在招",note:"官网 snibe.zhiye.com 投递。这是 2023 年挂出的老岗，先发邮件或打电话问是否还在招。",tel:["招聘邮箱 hr@snibe.cn", "招聘电话 0755-23256271 / 23256999", "公众号：新产业生物微招聘"],src:''},
@@ -1586,11 +1727,16 @@ $('#p-advice').addEventListener('click',e=>{const b=e.target.closest('[data-find
 /* ---------- 迈瑞面试准备 ---------- */
 (function(){
   const P=$('#p-mindray');if(!P)return;
-  const ivDay=new Date(2026,10,30);
-  const days=Math.round((ivDay-today)/864e5);
-  if(days>0){$('#ivDays').textContent=days;$('#ivLabel').textContent='天后面试 · 11-30 周一'}
-  else if(days===0){$('#ivDays').textContent='今天';$('#ivLabel').textContent='时间以迈瑞邮件为准'}
-  else{$('#ivDays').textContent='已结束';$('#ivLabel').textContent='记得复盘'}
+  /* 5 天学习计划：勾选存本机 */
+  const plan=$('#iv-plan'),boxes=[...plan.querySelectorAll('ul.chk input')],done=store.get('mrPlan',{});
+  function sync(){
+    let n=0;
+    plan.querySelectorAll('.plan-day').forEach(d=>{const b=[...d.querySelectorAll('ul.chk input')],c=b.filter(x=>x.checked).length;n+=c;d.querySelector('.cnt').textContent=c+' / '+b.length;d.classList.toggle('done',c===b.length)});
+    $('#planN').textContent=n;$('#planBar').style.width=(n/boxes.length*100)+'%';
+  }
+  boxes.forEach(b=>{b.checked=!!done[b.dataset.k];b.addEventListener('change',()=>{if(b.checked)done[b.dataset.k]=1;else delete done[b.dataset.k];store.set('mrPlan',done);sync()})});
+  $('#planReset').addEventListener('click',()=>{if(!confirm('清空全部勾选？'))return;boxes.forEach(b=>{b.checked=false;delete done[b.dataset.k]});store.set('mrPlan',done);sync()});
+  $('#planTotal').textContent=boxes.length;sync();
   const calm=matchMedia('(prefers-reduced-motion: reduce)');
   const flash=el=>{el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')};
   P.addEventListener('click',e=>{
