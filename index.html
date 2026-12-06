@@ -260,6 +260,7 @@ details.qa .dont{color:var(--urgent);font-size:13px}
 details.qa.flash{animation:qaflash 1.8s ease}
 @keyframes qaflash{0%,45%{background:var(--accent-soft)}100%{background:var(--surface)}}
 @media (prefers-reduced-motion:reduce){details.qa.flash{animation:none}}
+.sub-h{font-size:16px;margin:26px 0 8px;scroll-margin-top:64px}
 .formula{font:13px var(--mono);background:var(--sunk);border-radius:4px;padding:1px 6px;white-space:nowrap}
 /* interview prep: layout + toc */
 .sec-h h2 .no{font:600 13px var(--mono);color:var(--accent);margin-right:10px;vertical-align:2px;letter-spacing:.02em}
@@ -618,8 +619,23 @@ ul.chk .t{font:12px var(--mono);color:var(--faint);margin-left:6px;white-space:n
         <span class="toc-g">读懂岗位和公司</span>
         <a href="#iv-job">岗位 JD 拆解</a>
         <a href="#iv-company">迈瑞速览</a>
-        <a href="#iv-new">新兴业务<em>新</em></a>
+        <a href="#iv-new">新兴业务</a>
+        <span class="toc-g">补知识</span>
         <a href="#iv-ivd">IVD 速成</a>
+        <a href="#iv-ivd2">IVD 进阶<em>新</em></a>
+        <a class="sub" href="#ivd2-disease" data-parent="iv-ivd2">疾病 × 检验</a>
+        <a class="sub" href="#ivd2-platform" data-parent="iv-ivd2">五大平台</a>
+        <a class="sub" href="#ivd2-scene" data-parent="iv-ivd2">实验室场景</a>
+        <a class="sub" href="#ivd2-qc" data-parent="iv-ivd2">分析性能和质控</a>
+        <a class="sub" href="#ivd2-reg" data-parent="iv-ivd2">临床评价和注册</a>
+        <a href="#iv-stat">医学统计<em>新</em></a>
+        <a class="sub" href="#stat-2x2" data-parent="iv-stat">诊断试验例题</a>
+        <a class="sub" href="#stat-roc" data-parent="iv-stat">ROC</a>
+        <a class="sub" href="#stat-mc" data-parent="iv-stat">方法学比对</a>
+        <a class="sub" href="#stat-n" data-parent="iv-stat">样本量</a>
+        <a class="sub" href="#stat-test" data-parent="iv-stat">检验方法怎么选</a>
+        <a class="sub" href="#stat-concept" data-parent="iv-stat">P 值和偏倚</a>
+        <a class="sub" href="#stat-en" data-parent="iv-stat">英文术语</a>
         <span class="toc-g">她的素材</span>
         <a href="#iv-assets">王牌经历</a>
         <a href="#iv-intro">自我介绍</a>
@@ -628,6 +644,8 @@ ul.chk .t{font:12px var(--mono);color:var(--faint);margin-left:6px;white-space:n
         <a class="sub" href="#qa-g1" data-parent="iv-qa">动机类</a>
         <a class="sub" href="#qa-g2" data-parent="iv-qa">经历类</a>
         <a class="sub" href="#qa-g3" data-parent="iv-qa">专业类</a>
+        <a class="sub" href="#qa-g7" data-parent="iv-qa">IVD 追问<em>新</em></a>
+        <a class="sub" href="#qa-g8" data-parent="iv-qa">统计追问<em>新</em></a>
         <a class="sub" href="#qa-g4" data-parent="iv-qa">情景类</a>
         <a class="sub" href="#qa-g5" data-parent="iv-qa">条件类</a>
         <a class="sub" href="#qa-g6" data-parent="iv-qa">短板类</a>
@@ -702,6 +720,26 @@ ul.chk .t{font:12px var(--mono);color:var(--faint);margin-left:6px;white-space:n
           <li><label><input type="checkbox" data-k="d5d"><span>看回放，记下卡壳或说超时的题，回到对应章节补<span class="t">40 分钟</span></span></label></li>
           <li><label><input type="checkbox" data-k="d5e"><span>最后过一遍：迈瑞 4 个数、新兴业务 2 个结合点、CRP / PCT / SAA<span class="t">20 分钟</span></span></label></li>
           <li><label><input type="checkbox" data-k="d5f"><span>第二次模拟（可以换个人），只练前 10 分钟：开场、自我介绍、课题<span class="t">20 分钟</span></span></label></li>
+        </ul>
+      </section>
+      <section class="plan-day">
+        <header><span class="dn">补充 1</span><h3>IVD 进阶（一晚）</h3><span class="cnt"></span></header>
+        <p class="goal">她看完资料后反馈 IVD 知识偏少，新增这一节。目标：常见病能说出“诊断靠什么、关键数字”；每个检测平台说得出原理和一个坑。</p>
+        <ul class="chk">
+          <li><label><input type="checkbox" data-k="s1a"><span><a href="#ivd2-disease">疾病 × 检验项目</a>：先只看带 ★ 的行，每行出声讲“诊断靠什么、数字是多少”<span class="t">60 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="s1b"><span><a href="#ivd2-platform">五大检测平台</a>：每个平台记住“原理一句话 + 一个坑”，弄懂 HOOK 效应<span class="t">30 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="s1c"><span><a href="#ivd2-scene">实验室场景</a>、<a href="#ivd2-qc">分析性能和质控</a>、<a href="#ivd2-reg">临床评价和注册</a>扫一遍，记住打靶比喻、Westgard 规则、设计验证 vs 设计确认<span class="t">30 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="s1d"><span>问答库<a href="#qa-g7">IVD 追问</a>：带“高频”的出声答<span class="t">35 分钟</span></span></label></li>
+        </ul>
+      </section>
+      <section class="plan-day">
+        <header><span class="dn">补充 2</span><h3>医学统计（一晚）</h3><span class="cnt"></span></header>
+        <p class="goal">目标：能手算四格表，讲清预测值为什么受患病率影响、r 高为什么不等于一致、样本量由什么决定。</p>
+        <ul class="chk">
+          <li><label><input type="checkbox" data-k="s2a"><span><a href="#stat-2x2">诊断试验例题</a>：拿纸笔从头算一遍，算出 PPV、似然比、Kappa<span class="t">40 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="s2b"><span><a href="#stat-roc">ROC</a>、<a href="#stat-mc">方法学比对</a>、<a href="#stat-n">样本量</a>：会说“看什么、为什么”<span class="t">40 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="s2c"><span><a href="#stat-test">检验方法怎么选</a>、<a href="#stat-concept">P 值和偏倚</a>扫一遍<span class="t">20 分钟</span></span></label></li>
+          <li><label><input type="checkbox" data-k="s2d"><span>问答库<a href="#qa-g8">统计追问</a>：带“高频”的出声答；<a href="#stat-en">英文术语</a>念一遍<span class="t">50 分钟</span></span></label></li>
         </ul>
       </section>
     </div>
@@ -939,17 +977,379 @@ ul.chk .t{font:12px var(--mono);color:var(--faint);margin-left:6px;white-space:n
       </ul></div>
       <div><h3>法规和标准：知道名字就够</h3><ul>
         <li>《体外诊断试剂注册与备案管理办法》（2021）；《体外诊断试剂临床试验技术指导原则》（2021）；《医疗器械临床试验质量管理规范》（器械 GCP，2022）。</li>
-        <li>IVD 按风险分一、二、三类；三类（如 HIV、肿瘤、血型）要求最严，需要的临床试验机构更多。</li>
-        <li>注册临床常用<b>剩余样本</b>（检验后剩下的血），伦理委员会可以批准免除知情同意；对比方法是<b>已上市同类产品</b>或<b>临床参考标准</b>（“金标准”）。</li>
+        <li>IVD 按风险分一、二、三类；三类（如 HIV 等病原体检测、血型、基因检测）要求最严，临床试验机构不少于 3 家（二类不少于 2 家）。<b>肿瘤标志物看预期用途</b>：用于筛查、诊断、辅助诊断、分期的是三类，只用于疗效观察和复发监测的（如 CEA、CYFRA21-1）多为二类。</li>
+        <li>注册临床常用<b>剩余样本</b>（检验后剩下的血），要经伦理委员会审查同意，能否免除知情同意由伦理委员会决定；对比方法是<b>已上市同类产品</b>或<b>临床参考标准</b>（“金标准”）。</li>
         <li>欧盟 <b>IVDR</b>（2017/746）：性能评价 = 科学有效性 + 分析性能 + 临床性能。</li>
         <li>分析性能常参考 CLSI 文件：EP05 精密度、EP06 线性、EP09 方法比对、EP28 参考区间（每组至少 120 例）。</li>
       </ul></div>
     </div>
+    <p class="note2" style="margin-top:12px">更细的疾病诊疗、平台原理、质控和注册要点见下一节<a href="#iv-ivd2">IVD 进阶</a>；统计见<a href="#iv-stat">医学统计</a>。</p>
   </div>
 
-  <!-- 08 王牌经历 -->
+  <!-- 08 IVD 进阶 -->
+  <div id="iv-ivd2">
+    <div class="sec-h"><h2><span class="no">08</span>IVD 进阶：疾病、平台、场景、质控、注册</h2><p>对应 JD：“血球 / 生化 / 免疫的疾病诊疗场景和实验室场景”“熟悉常见疾病诊疗原则和检验项目的临床应用”。标 ★ 的必须会讲</p></div>
+    <div class="callout ok"><b>怎么答：</b>面试官最可能问“××病怎么诊断，检验能起什么作用”。按“<b>诊断靠什么 → 关键数字 → 治疗和监测里检验管什么</b>”三步答。数字记不准就说“大约”，不要现场编。</div>
+
+    <h3 class="sub-h" id="ivd2-disease">A1 常见疾病 × 检验项目</h3>
+    <p class="note2" style="margin:0 0 8px">感染与急重症</p>
+    <div class="tbl"><table>
+      <thead><tr><th style="width:8em">疾病 / 场景</th><th>关键检验</th><th>诊断要点（记住数字）</th><th>治疗、监测里检验的作用</th></tr></thead>
+      <tbody>
+        <tr><td><b>★ 细菌感染 / 脓毒症</b></td><td>血常规、CRP、SAA、<b>PCT</b>、IL-6、<b>乳酸</b>、血培养</td><td><b>Sepsis-3（2016）</b>：感染 + SOFA 评分急性升高 ≥2 分。<b>脓毒性休克</b>：充分补液后仍要升压药才能维持平均动脉压 ≥65 mmHg，且乳酸 &gt;2 mmol/L</td><td>用抗生素<b>之前</b>先留血培养；1 小时内上广谱抗生素；乳酸看灌注和复苏效果；<b>PCT 指导停药</b>（降到 0.5 ng/mL 以下或比峰值下降 80% 以上，结合临床可考虑停）</td></tr>
+        <tr><td><b>★ 细菌 vs 病毒</b></td><td>WBC 分类、CRP、SAA、PCT</td><td>细菌：WBC 和中性粒常升高，CRP 明显升高，全身感染时 PCT 升高。病毒：WBC 正常或偏低、淋巴比例高，CRP 正常或轻度升高，<b>SAA 常升高</b></td><td>CRP + SAA 联合：都高倾向细菌，SAA 高而 CRP 不高倾向病毒。确诊靠病原学（培养、抗原、核酸）</td></tr>
+        <tr><td>术前感染筛查</td><td>乙肝表面抗原、抗 HCV、抗 HIV、梅毒抗体</td><td>梅毒特异性抗体（TP）阳性后<b>终身阳性</b>；是否活动、治疗效果看 RPR / TRUST 滴度</td><td>化学发光是主力平台</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="plain" style="margin-top:10px">
+      <li><b>PCT 大致分层</b>（急诊专家共识）：&lt;0.05 ng/mL 正常；0.05–0.5 可能是局部感染；0.5–2 可能有全身感染；2–10 很可能是脓毒症；≥10 几乎都是严重脓毒症或脓毒性休克。</li>
+      <li><b>PCT 的“假升高”</b>：大手术、严重创伤、烧伤、心源性休克后都会升高，新生儿出生后头两天生理性升高。骨科大手术后看 PCT 要看<b>动态</b>。</li>
+      <li><b>升高快慢</b>：IL-6 最早；PCT 次之（感染后 2–4 小时开始升）；CRP 较晚（6–8 小时开始升，24–48 小时达峰）。</li>
+    </ul>
+
+    <p class="note2" style="margin:18px 0 8px">心血管与血栓</p>
+    <div class="tbl"><table>
+      <thead><tr><th style="width:8em">疾病 / 场景</th><th>关键检验</th><th>诊断要点（记住数字）</th><th>治疗、监测里检验的作用</th></tr></thead>
+      <tbody>
+        <tr><td><b>★ 急性胸痛 / 心梗</b></td><td><b>hs-cTnI / hs-cTnT</b></td><td><b>第四版心梗全球定义（2018）</b>：肌钙蛋白有<b>升高或降低的动态变化</b>，至少一次超过<b>第 99 百分位上限</b>，加上心肌缺血证据。心电图 10 分钟内完成；<b>ST 段抬高型心梗不等肌钙蛋白</b>，直接再灌注</td><td>非 ST 段抬高的胸痛用 <b>hs-cTn 0/1 小时（或 0/2 小时）流程</b>：就诊时和 1 小时后各测一次，分成排除 / 确诊 / 观察三类，<b>阈值由各厂家的检测方法决定</b>。CK-MB 基本已被肌钙蛋白取代</td></tr>
+        <tr><td><b>★ 心衰</b></td><td><b>NT-proBNP</b> / BNP</td><td><b>排除</b>：非急性 &lt;125 pg/mL，急性呼吸困难 &lt;300 pg/mL。<b>急性心衰确诊按年龄</b>：&lt;50 岁 450，50–75 岁 900，&gt;75 岁 1800 pg/mL</td><td>年龄大、肾功能不全、房颤会升高，肥胖会偏低。用<b>沙库巴曲缬沙坦</b>后 BNP 被药物抬高，要看 NT-proBNP</td></tr>
+        <tr><td><b>★ 深静脉血栓 / 肺栓塞</b></td><td><b>D-二聚体</b></td><td>先用 Wells 等评分分层：低、中度可能 + D-二聚体阴性 → 基本排除；高度可能直接做超声或 CTPA。50 岁以上用“年龄 × 10 μg/L”做临界值</td><td>抗凝监测：<b>华法林看 INR（目标多为 2–3）</b>；普通肝素看 APTT；低分子肝素必要时测抗 Xa</td></tr>
+        <tr><td>DIC</td><td>PLT、PT、FIB、D-二聚体 / FDP</td><td>ISTH 显性 DIC 积分：血小板、D-二聚体 / FDP、PT 延长、纤维蛋白原四项打分，<b>≥5 分</b>为显性 DIC</td><td>要<b>动态复查</b>，单次结果意义有限</td></tr>
+        <tr><td>血脂异常</td><td>LDL-C（首要目标）、TG、HDL-C</td><td><b>2023 中国血脂管理指南</b> LDL-C 目标：中低危 &lt;3.4，高危 &lt;2.6，极高危 &lt;1.8，超高危 &lt;1.4 mmol/L</td><td>看降脂药效果</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note2" style="margin-top:8px"><b>hs-cTn 的“高敏”标准</b>（可能追问）：在第 99 百分位上限处，检测的变异系数 <b>≤10%</b>；健康人里<b>至少一半</b>能测出数值。</p>
+
+    <p class="note2" style="margin:18px 0 8px">代谢、内分泌、肝肾</p>
+    <div class="tbl"><table>
+      <thead><tr><th style="width:8em">疾病 / 场景</th><th>关键检验</th><th>诊断要点（记住数字）</th><th>治疗、监测里检验的作用</th></tr></thead>
+      <tbody>
+        <tr><td><b>★ 糖尿病</b></td><td>空腹血糖、OGTT、<b>HbA1c</b>、糖化白蛋白</td><td>空腹血糖 ≥7.0 mmol/L，或 OGTT 2 小时 ≥11.1，或典型症状 + 随机血糖 ≥11.1，或 <b>HbA1c ≥6.5%</b>（2020 版中国指南纳入）。没有症状要改天复查确认</td><td>HbA1c 反映近 2–3 个月平均血糖，多数成人目标 <b>&lt;7%</b>。<b>贫血、地中海贫血、输血会让 HbA1c 不准</b>，可改看糖化白蛋白（反映 2–3 周）。并发症筛查看 UACR、eGFR</td></tr>
+        <tr><td><b>★ 甲状腺疾病</b></td><td><b>TSH</b>、FT4、FT3、TPOAb、TRAb、Tg</td><td><b>TSH 是首选筛查指标</b>。甲减：TSH↑ FT4↓；亚临床甲减：TSH↑ FT4 正常；甲亢：TSH↓ FT4 / FT3↑。Graves 病看 TRAb，桥本看 TPOAb</td><td>分化型甲状腺癌术后用 Tg（同时测 TgAb）监测复发</td></tr>
+        <tr><td><b>★ 乙肝</b></td><td>乙肝五项、HBV DNA、肝功、AFP</td><td><b>大三阳</b>：表面抗原 + e 抗原 + 核心抗体阳性；<b>小三阳</b>：表面抗原 + e 抗体 + 核心抗体阳性；<b>只有表面抗体阳性</b>：多为接种疫苗后</td><td>HBV DNA 看病毒复制、决定是否抗病毒；肝癌高危人群 <b>AFP + 超声每 6 个月</b>监测</td></tr>
+        <tr><td>肝功能异常</td><td>ALT、AST、ALP、GGT、胆红素、白蛋白、PT</td><td>ALT 对肝细胞损伤最特异；AST/ALT &gt;2 提示酒精性；ALP + GGT 一起升高提示胆汁淤积；<b>ALP 单独升高要想到骨</b>（骨折愈合、青少年生长期、骨转移）</td><td>白蛋白和 PT 反映肝脏<b>合成功能</b>，比转氨酶更能说明肝功能差到什么程度</td></tr>
+        <tr><td>慢性肾病</td><td>肌酐 / eGFR、<b>胱抑素 C</b>、UACR、尿常规</td><td>eGFR &lt;60 mL/min/1.73m²，或 UACR ≥30 mg/g，持续 <b>3 个月以上</b></td><td><b>胱抑素 C 基本不受肌肉量影响</b>：运动员、肌肉发达的人肌酐偏高时更准。药物剂量按 eGFR 调整</td></tr>
+      </tbody>
+    </table></div>
+
+    <p class="note2" style="margin:18px 0 8px">血液、肿瘤</p>
+    <div class="tbl"><table>
+      <thead><tr><th style="width:8em">疾病 / 场景</th><th>关键检验</th><th>诊断要点（记住数字）</th><th>治疗、监测里检验的作用</th></tr></thead>
+      <tbody>
+        <tr><td><b>★ 贫血</b></td><td>Hb、<b>MCV</b>、RDW、网织红、铁蛋白、B12、叶酸</td><td>国内标准：成年男性 Hb &lt;120 g/L，非妊娠女性 &lt;110 g/L，孕妇 &lt;100 g/L。按 MCV 分型：<b>&lt;80 fL 小细胞</b>（缺铁、地贫）；80–100 正细胞（失血、溶血、慢性病、再障）；<b>&gt;100 大细胞</b>（B12、叶酸缺乏）</td><td>缺铁：铁蛋白↓、RDW↑。<b>地中海贫血</b>：两广、海南等南方省份高发，MCV 低但红细胞计数偏高、RDW 常正常，确诊靠血红蛋白电泳和基因检测。铁蛋白也是炎症指标，炎症时可以“假正常”</td></tr>
+        <tr><td>肿瘤</td><td>AFP、CEA、CA125、CA19-9、PSA、CYFRA21-1、NSE 等</td><td><b>主要用于辅助诊断、疗效观察和复发监测</b>，只有少数用于高危人群筛查（如 AFP + 超声筛查肝癌）</td><td><b>看动态趋势比单次重要</b>。CA125 在子宫内膜异位症、月经期也会升高；CA19-9 在胆道梗阻时升高，少数人（Lewis 阴性）本身不分泌</td></tr>
+      </tbody>
+    </table></div>
+
+    <p class="note2" style="margin:18px 0 8px">骨代谢和运动医学：和她的背景接得上</p>
+    <div class="tbl"><table>
+      <thead><tr><th style="width:8em">疾病 / 场景</th><th>关键检验</th><th>诊断要点</th><th>怎么和她的经历接上</th></tr></thead>
+      <tbody>
+        <tr><td><b>★ 骨质疏松 / 骨愈合</b></td><td><b>β-CTx</b>（骨吸收）、<b>P1NP</b>（骨形成）、25(OH)D、PTH、钙、磷、ALP</td><td>β-CTx 和 P1NP 是国际骨质疏松基金会推荐的<b>参考骨转换标志物</b>；25(OH)D <b>&lt;20 ng/mL 缺乏</b>，20–30 不足。β-CTx 有昼夜节律、受进食影响，要<b>空腹晨起采血</b></td><td>抗骨松治疗 <b>3–6 个月</b>骨转换标志物就能看到变化，比骨密度（要 1–2 年）快得多。她的 AJP 论文研究腱骨愈合，可以说“骨代谢标志物能反映骨愈合过程”</td></tr>
+        <tr><td>横纹肌溶解（剧烈运动后）</td><td><b>CK</b>、肌红蛋白、肌酐、尿常规</td><td>CK 常超过正常上限 5 倍（常 &gt;1000 U/L）；<b>尿隐血阳性但镜检没有红细胞</b>，提示肌红蛋白尿</td><td>警惕急性肾损伤，运动医学科会遇到</td></tr>
+        <tr><td>类风湿 / 强直性脊柱炎 / 痛风</td><td>RF、<b>抗 CCP</b>、HLA-B27、尿酸、ESR、CRP</td><td>抗 CCP 对类风湿的特异性比 RF 高；年轻人炎性腰背痛查 HLA-B27；<b>痛风急性发作期尿酸可以正常</b></td><td>关节疼痛的鉴别诊断，运动医学门诊常见</td></tr>
+        <tr><td>关节术后 / 假体周围感染</td><td>CRP、ESR、PCT、IL-6、关节液白细胞</td><td>术后 CRP 生理性升高，约 2–3 天达峰后下降；持续不降或再次升高要警惕感染</td><td>和上一节“能接上的点”呼应</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="sub-h" id="ivd2-platform">A2 五大检测平台：怎么测、常见的坑</h3>
+    <p class="note2" style="margin:0 0 8px">面试官会顺着产品问“这个是怎么测出来的”“结果不准可能是什么原因”。每个平台记住原理一句话 + 一个坑</p>
+    <div class="tbl"><table>
+      <thead><tr><th style="width:6.5em">平台</th><th>原理一句话</th><th>主要项目</th><th>面试官爱追问的坑</th></tr></thead>
+      <tbody>
+        <tr><td><b>血球</b></td><td>红细胞、血小板用<b>电阻抗法</b>（库尔特原理：细胞穿过小孔产生电脉冲，个数 = 细胞数，脉冲高度 = 细胞体积）；血红蛋白用<b>比色法</b>；白细胞分类用<b>流式</b>：激光散射 + 荧光染色</td><td>血常规三系、白细胞五分类、网织红、有核红；可加 CRP、SAA</td><td>① <b>EDTA 依赖性假性血小板减少</b>：看涂片、换枸橼酸钠管复查；② 冷凝集让 MCHC 异常升高；③ 仪器报警或结果异常按<b>复检规则</b>（国际血液学复检专家组 41 条）推片镜检</td></tr>
+        <tr><td><b>生化</b></td><td><b>分光光度法</b>：终点法（白蛋白、葡萄糖）、<b>速率法</b>（连续监测，测酶活性：ALT、AST、CK）、免疫比浊（CRP、胱抑素 C、载脂蛋白）；钾钠氯用<b>离子选择电极</b></td><td>肝功、肾功、血脂、血糖、电解质、心肌酶</td><td>① <b>溶血</b>：钾、LDH、AST 假性升高；② <b>EDTA 污染</b>：钾假性升高、钙假性降低；③ 脂血干扰比色和比浊，用间接 ISE 时出现假性低钠</td></tr>
+        <tr><td><b>免疫</b><br><span class="note2">化学发光</span></td><td>抗原抗体反应 + 发光信号。<b>夹心法</b>测大分子（TSH、肌钙蛋白、PCT、AFP、HBsAg），信号和浓度<b>成正比</b>；<b>竞争法</b>测小分子（FT4、FT3、25(OH)D、激素、药物），信号和浓度<b>成反比</b></td><td>肿瘤、甲功、心肌、感染炎症、传染病、性激素、骨代谢</td><td>① <b>HOOK 效应</b>（见下）；② <b>嗜异性抗体、人抗鼠抗体、类风湿因子</b>让夹心法假阳性；③ 大剂量<b>生物素</b>干扰采用生物素—链霉亲和素体系的检测；④ 不同厂家结果不能直接比</td></tr>
+        <tr><td><b>凝血</b></td><td><b>凝固法</b>（光学或磁珠检测血凝块：PT、APTT、TT、纤维蛋白原）；<b>发色底物法</b>（抗凝血酶、抗 Xa）；<b>免疫比浊</b>（D-二聚体、FDP）</td><td>PT/INR、APTT、TT、FIB、D-二聚体、FDP</td><td>① 枸橼酸钠管<b>血抽不够</b>（1:9 比例被打破），PT、APTT 假性延长；② 红细胞压积 &gt;55% 要调整抗凝剂量；③ <b>D-二聚体有 FEU 和 DDU 两种单位</b>，数值约差一倍</td></tr>
+        <tr><td><b>尿液</b></td><td><b>干化学</b>（试纸条反射光度）+ <b>有形成分</b>（流式或数字成像）</td><td>尿常规</td><td>① 试纸条蛋白主要对白蛋白敏感，测不到本周蛋白；② <b>隐血阳性但没有红细胞</b> → 血红蛋白尿或肌红蛋白尿</td></tr>
+      </tbody>
+    </table></div>
+    <div class="lessons" style="margin-top:16px">
+      <div><h3>化学发光的三类发光体系</h3><ul>
+        <li><b>酶促化学发光</b>：酶标记，加底物发光。碱性磷酸酶（ALP）+ AMPPD，或辣根过氧化物酶 + 鲁米诺。</li>
+        <li><b>直接化学发光</b>：发光剂直接标记，如吖啶酯。</li>
+        <li><b>电化学发光</b>：三联吡啶钌在电极表面发光。</li>
+        <li><b>迈瑞 CL 系列</b>：从公开的产品宣传册看（CL-900i、CL-1000i、CL-6000i），用的是<b>磁微粒分离 + ALP 标记 + AMPPD 底物</b>的酶促化学发光。面试时说“从公开资料看”。CL-8000i 单模块每小时 500 测试，可两台联机。</li>
+      </ul></div>
+      <div><h3>★ HOOK 效应（高剂量钩状效应）</h3><ul>
+        <li>主要见于<b>一步法双抗体夹心</b>。浓度极高时把捕获抗体和标记抗体同时占满，“夹心”形成不了，结果<b>反而偏低</b>，甚至假阴性。</li>
+        <li>常见于 hCG、PCT、铁蛋白、催乳素和一些肿瘤标志物。</li>
+        <li>发现：结果和临床不符时<b>稀释后重测</b>，稀释后反而升高就是 HOOK。</li>
+        <li>避免：两步法、扩大线性范围、仪器自动识别并稀释。说明书写明不出现 HOOK 的最高浓度。</li>
+      </ul></div>
+      <div><h3>迈瑞 IVD 产品和项目怎么对应</h3><ul>
+        <li><b>BC 系列血球</b>：SF Cube 技术（两个角度的激光散射 + 荧光，三维分析白细胞分类、网织红、有核红）；部分型号用荧光法计数血小板（PLT-O），减少小红细胞、碎片和血小板聚集的干扰；可同测 CRP、SAA。</li>
+        <li><b>BS 系列生化</b>、<b>CL 系列化学发光</b>（CL-900i 到 CL-8000i）、凝血、尿液。</li>
+        <li><b>MT 8000 流水线</b>把这些串起来；“启元”检验报告审核智能体做报告审核。</li>
+      </ul></div>
+    </div>
+
+    <h3 class="sub-h" id="ivd2-scene">A3 实验室场景：同一个指标，不同科室要的不一样</h3>
+    <div class="tbl"><table>
+      <thead><tr><th style="width:8em">场景</th><th>最关心什么</th><th>对产品的需求举例</th></tr></thead>
+      <tbody>
+        <tr><td>急诊、胸痛中心</td><td><b>快</b>，7×24 小时，样本到了就测</td><td>hs-cTnI 出结果快、急诊样本能插队</td></tr>
+        <tr><td>门诊高峰，尤其<b>儿科</b></td><td>量大、孩子采血难、家长着急</td><td><b>一管末梢血同时出血常规 + CRP + SAA</b>，少扎一针、快出结果</td></tr>
+        <tr><td>ICU</td><td>连续监测、看动态趋势</td><td>PCT、乳酸的趋势报告，危急值第一时间通知</td></tr>
+        <tr><td>体检中心</td><td>筛查，<b>患病率低</b></td><td>特异度高、成本低；要向临床解释阳性预测值低（见医学统计 B1）</td></tr>
+        <tr><td>基层、社区医院</td><td>人少，操作和维护要简单</td><td>小型机、POCT</td></tr>
+        <tr><td>大型三甲检验科</td><td>每天上万份样本，人手不够</td><td>流水线、自动审核、结果标准化</td></tr>
+        <tr><td>海外实验室</td><td>法规（欧盟 IVDR）、当地参考区间、信息系统对接</td><td>本地化注册和临床证据</td></tr>
+      </tbody>
+    </table></div>
+    <div class="lessons" style="margin-top:16px">
+      <div><h3>检验全流程（要会说）</h3><ul>
+        <li><b>分析前</b>：医嘱 → 患者准备 → 采血（管子、顺序、时间）→ 运输 → 签收 → 离心</li>
+        <li><b>分析中</b>：上机、校准、室内质控、检测</li>
+        <li><b>分析后</b>：审核（人工或自动审核；Delta 检查看和这个病人上次结果比变化是否异常）→ 发报告 → <b>危急值</b>通报临床</li>
+      </ul></div>
+      <div><h3>两个常被问的点</h3><ul>
+        <li><b>实验室误差一半以上出在分析前</b>（溶血、抽错管、放太久）。分析临床反馈时，第一步先排除分析前问题。</li>
+        <li><b>TAT（周转时间）</b>：从采样或签收到发报告的时间，是检验科最常被考核的指标之一。</li>
+      </ul></div>
+    </div>
+
+    <h3 class="sub-h" id="ivd2-qc">A4 分析性能和质控：研发、注册天天说的词</h3>
+    <div class="tbl"><table>
+      <thead><tr><th style="width:7em">指标</th><th>一句话</th><th>怎么做（参考 CLSI 文件）</th></tr></thead>
+      <tbody>
+        <tr><td><b>★ 精密度</b></td><td>重复测同一份样本，结果有多集中；用 <b>CV%</b> 表示，反映<b>随机误差</b></td><td>EP05（厂家，如 20 天 × 每天 2 批 × 每批 2 个复孔）；EP15（医院验证，5 天 × 每天 5 次）</td></tr>
+        <tr><td><b>★ 正确度</b></td><td>多次测的平均值离真值多远；用<b>偏倚</b>表示，反映<b>系统误差</b></td><td>和参考方法、参考物质比较，回收试验</td></tr>
+        <tr><td><b>★ 准确度</b></td><td>单次结果离真值多近，是两者的综合</td><td>总误差 TE = |偏倚| + 1.65 × CV，和允许总误差（TEa）比</td></tr>
+        <tr><td>线性</td><td>在多宽的浓度范围内结果和真实浓度成比例</td><td>EP06</td></tr>
+        <tr><td><b>★ 检出能力</b></td><td><b>LoB 空白限</b>（测空白可能得到的最高值）&lt; <b>LoD 检出限</b>（能可靠检出的最低浓度）&lt; <b>LoQ 定量限</b>（能报出具体数值的最低浓度）</td><td>EP17；高敏肌钙蛋白、PCT 这类要在低值做判断的项目特别重要</td></tr>
+        <tr><td>干扰</td><td>溶血、脂血、黄疸、常用药物的影响</td><td>EP07；说明书写明能耐受的程度</td></tr>
+        <tr><td>携带污染</td><td>测完高值再测低值，低值被“带高”</td><td>高低值交替测</td></tr>
+        <tr><td>参考区间</td><td>健康人群的中间 95%</td><td>EP28：建立时每组至少 120 例；医院<b>验证</b>用 20 例，超出的不超过 2 例即可接受</td></tr>
+        <tr><td>溯源性</td><td>校准品定值能一级级追溯到参考物质或参考方法</td><td>ISO 17511；解释“为什么不同厂家结果不一样”</td></tr>
+        <tr><td>稳定性</td><td>效期、开瓶、机载、样本稳定性</td><td>实时和加速稳定性研究</td></tr>
+      </tbody>
+    </table></div>
+    <div class="lessons" style="margin-top:16px">
+      <div><h3>打靶比喻</h3><p>几枪打得集中不集中 = 精密度；平均落点离靶心多远 = 正确度；单枪离靶心多近 = 准确度。打得很集中但都偏一边，是精密度好、正确度差。</p></div>
+      <div><h3>★ 室内质控：Westgard 多规则</h3><ul>
+        <li><b>1-2s</b>：只是<b>警告</b>，触发检查其他规则。</li>
+        <li><b>1-3s</b>、<b>R-4s</b>：多提示<b>随机误差</b> → 失控。</li>
+        <li><b>2-2s</b>、<b>4-1s</b>、<b>10x̄</b>：多提示<b>系统误差</b>（校准漂移、换试剂批号）→ 失控。</li>
+        <li>失控后：<b>停发报告</b> → 查质控品、试剂、校准、仪器 → 重测质控 → 评估失控期间病人样本要不要重测 → 全程记录。</li>
+        <li><b>Sigma</b> = (TEa − |偏倚|) / CV，≥6 世界级，&lt;3 不可接受。<b>室间质评</b>：多家实验室测同一批样本比结果。</li>
+      </ul></div>
+      <div><h3>★ 分析性能 vs 临床性能 vs 科学有效性</h3><ul>
+        <li><b>分析性能</b>：试剂和仪器本身测得准不准、稳不稳。主要是研发和验证部门的事。</li>
+        <li><b>临床性能</b>：用在病人身上，对疾病判断得准不准（灵敏度、特异度、预测值、似然比）。<b>临床工程师的主战场。</b></li>
+        <li><b>科学有效性</b>：这个指标和这个病到底有没有关系、关系多强。也是临床工程师负责。</li>
+        <li>欧盟 IVDR 的“性能评价”就是这三块加起来。</li>
+      </ul></div>
+    </div>
+
+    <h3 class="sub-h" id="ivd2-reg">A5 临床性能评价和注册</h3>
+    <p class="note2" style="margin:0 0 8px">已对照《体外诊断试剂临床试验技术指导原则》（国家药监局 2021 年第 72 号通告）原文核实</p>
+    <div class="lessons">
+      <div><h3>★ 2021 版指导原则要点</h3><ul>
+        <li><b>机构数量</b>：第二类产品不少于 <b>2 家</b>；第三类或新研制产品不少于 <b>3 家</b>；变更注册一般不少于 2 家。</li>
+        <li><b>设计类型</b>：<b>观察性研究</b>（结果不用于病人管理）和<b>干预性研究</b>（结果用于指导治疗）；观察性又分横断面和纵向。</li>
+        <li><b>对比方法</b>：首选<b>临床参考标准</b>（算临床灵敏度、特异度）；境内有同类产品时可和<b>已上市产品</b>比（算阳性、阴性符合率）；两者可结合。</li>
+        <li><b>盲法</b>：操作者和判读者都不能知道诊断和其他检测结果。</li>
+        <li><b>样本</b>：定量覆盖线性范围、<b>重点验证医学决定水平</b>；定性要有 <b>cut-off 附近</b>的样本；纳入干扰样本；<b>不能随意剔除</b>，剔除标准事先写进方案。</li>
+        <li><b>样本量</b>：用统计公式估算（见<a href="#stat-n">医学统计 B4</a>）；α 双侧 0.05 或单侧 0.025，β 不大于 0.2；指标接近 100% 时用精确概率法。</li>
+        <li><b>统计</b>：定性算灵敏度（阳性符合率）、特异度（阴性符合率）、总符合率、Kappa，<b>都要给置信区间</b>；定量做相关、Bland-Altman、回归，<b>重点分析医学决定水平附近</b>。</li>
+        <li><b>不一致样本</b>：综合分析；可以用参考标准或其他方法分析原因，但<b>这部分分析结果不纳入原来的统计</b>。</li>
+        <li><b>伦理</b>：要经伦理委员会审查同意，并按要求获得知情同意。实际中大量用剩余样本，能否免除知情同意由伦理委员会决定。</li>
+      </ul></div>
+      <div><h3>★ 设计验证 vs 设计确认</h3><ul>
+        <li><b>设计验证</b>：产品<b>做对了没有</b>？是否满足设计输入（精密度、线性、检出限等），多在实验室完成。</li>
+        <li><b>设计确认</b>：做的是不是<b>对的产品</b>？在真实场景、由真实用户、用真实样本，确认满足临床需求和预期用途。</li>
+        <li>JD 写的“完成产品和功能的<b>临床确认</b>”属于设计确认，注册临床也是其中一部分。</li>
+        <li>相关标准：ISO 13485（质量管理体系）、ISO 14971（风险管理）。</li>
+      </ul>
+      <h3 style="margin-top:14px">不做临床试验的路径</h3><ul>
+        <li>列入《免于临床试验的体外诊断试剂目录》的产品，用临床样本和<b>已上市同品种</b>做比较研究。</li>
+        <li>第一类备案；第二类、第三类注册。</li>
+      </ul></div>
+      <div><h3>临床评估报告一般写什么</h3>
+        <ol class="steps">
+          <li>产品概述和<b>预期用途</b></li>
+          <li><b>科学有效性</b>：指标和疾病的关系（文献、指南）</li>
+          <li>分析性能概述</li>
+          <li>试验设计：机构、样本、对比方法、盲法、统计方法、样本量依据</li>
+          <li>结果：各项指标 + 95% 置信区间，是否达到事先定的可接受标准</li>
+          <li>不一致样本分析、亚组分析（不同人群、不同浓度段）</li>
+          <li>风险和获益分析，结论</li>
+          <li>发现的问题和改进建议（反馈研发）</li>
+        </ol></div>
+      <div><h3>国际法规</h3><ul>
+        <li><b>欧盟 IVDR</b>（2017/746）：分 <b>A、B、C、D 四类</b>，大约八成产品需要公告机构审核，比原来严格得多。性能评价 = 科学有效性 + 分析性能 + 临床性能，形成<b>性能评价报告（PER）</b>，上市后做<b>性能跟踪（PMPF）</b>。</li>
+        <li><b>ISO 20916</b>：IVD 临床性能研究的质量规范（相当于 IVD 的 GCP）。</li>
+        <li><b>美国 FDA</b>：多数走 <b>510(k)</b>（证明和已上市产品实质等同），全新产品走 De Novo，高风险走 PMA。</li>
+      </ul>
+      <h3 style="margin-top:14px">★ 新指标的“临床价值”怎么证明</h3>
+      <p>JD 写的是对“临床性能与<b>价值</b>”负责。证据分四层：① 分析有效性（测得准、稳）；② 临床有效性（灵敏度、特异度、AUC，最好独立人群验证）；③ 增量价值（加上它能不能多诊断出病人：AUC 提高、净重分类改善 NRI、决策曲线净获益）；④ 临床效用和经济性（改变决策、改善结局、节省费用）。</p></div>
+    </div>
+  </div>
+
+  <!-- 09 医学统计 -->
+  <div id="iv-stat">
+    <div class="sec-h"><h2><span class="no">09</span>医学统计</h2><p>对应 JD：“了解医学统计学相关知识”。IVD 里用得最多的是诊断试验评价和方法学比对。标 ★ 的必须会讲</p></div>
+    <div class="callout ok"><b>统计在 IVD 临床评价里用在哪：</b>定性试剂 → 四格表、灵敏度、特异度、Kappa（B1）；新指标定临界值 → ROC（B2）；定量试剂 → 回归 + Bland-Altman（B3）；试验设计 → 样本量（B4）；所有研究 → 选对检验方法、讲清 P 值和置信区间（B5、B6）。</div>
+
+    <h3 class="sub-h" id="stat-2x2">B1 ★ 诊断试验评价：一道例题算到底</h3>
+    <p class="note2" style="margin:0 0 8px">一款新的 PCT 试剂判断细菌感染，以临床综合诊断为参考标准，共 400 例。<b>拿纸笔自己算一遍</b></p>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>参考标准阳性（有病）</th><th>参考标准阴性（没病）</th><th>合计</th></tr></thead>
+      <tbody>
+        <tr><td><b>新试剂阳性</b></td><td>90（真阳性 TP）</td><td>30（假阳性 FP）</td><td>120</td></tr>
+        <tr><td><b>新试剂阴性</b></td><td>10（假阴性 FN）</td><td>270（真阴性 TN）</td><td>280</td></tr>
+        <tr><td>合计</td><td>100</td><td>300</td><td>400</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tbl" style="margin-top:10px"><table>
+      <thead><tr><th style="width:8em">指标</th><th>公式</th><th>结果</th><th>一句话含义</th></tr></thead>
+      <tbody>
+        <tr><td>灵敏度</td><td><span class="formula">TP/(TP+FN)</span></td><td>90/100 = <b>90%</b><br><span class="note2">95% CI 82.6%–94.5%</span></td><td>有病的人里测出阳性的比例，“不漏诊”</td></tr>
+        <tr><td>特异度</td><td><span class="formula">TN/(TN+FP)</span></td><td>270/300 = <b>90%</b><br><span class="note2">95% CI 86.1%–92.9%</span></td><td>没病的人里测出阴性的比例，“不误诊”</td></tr>
+        <tr><td>阳性预测值</td><td><span class="formula">TP/(TP+FP)</span></td><td>90/120 = <b>75%</b></td><td>测出阳性的人里真有病的比例</td></tr>
+        <tr><td>阴性预测值</td><td><span class="formula">TN/(TN+FN)</span></td><td>270/280 = <b>96.4%</b></td><td>测出阴性的人里真没病的比例</td></tr>
+        <tr><td>约登指数</td><td><span class="formula">灵敏度+特异度−1</span></td><td>0.80</td><td>越接近 1 越好</td></tr>
+        <tr><td>阳性似然比</td><td><span class="formula">灵敏度/(1−特异度)</span></td><td>0.9/0.1 = <b>9</b></td><td>阳性结果让患病的比值放大几倍</td></tr>
+        <tr><td>阴性似然比</td><td><span class="formula">(1−灵敏度)/特异度</span></td><td>0.1/0.9 = <b>0.11</b></td><td>阴性结果让患病的比值缩小多少</td></tr>
+        <tr><td>Kappa</td><td><span class="formula">(Po−Pe)/(1−Pe)</span></td><td>(0.90−0.60)/(1−0.60) = <b>0.75</b></td><td>扣除偶然一致后的一致性。Pe = 120/400×100/400 + 280/400×300/400 = 0.60</td></tr>
+      </tbody>
+    </table></div>
+    <div class="lessons" style="margin-top:16px">
+      <div><h3>从这道题要讲出来的点</h3><ul>
+        <li><b>★ 预测值受患病率影响</b>：同一个试剂在这批患病率 25% 的病人里 PPV 是 75%；拿到<b>患病率 1% 的体检人群</b>，PPV 只有约 <b>8%</b>（12 个阳性里只有 1 个真有病），NPV 升到 99.9%。筛查用的产品要特异度高。</li>
+        <li><b>似然比不受患病率影响</b>：验前概率 20%（验前比 0.25）× LR+ 9 = 验后比 2.25 → 验后概率约 <b>69%</b>；阴性时降到约 <b>2.7%</b>。LR+ &gt;10、LR− &lt;0.1 作用很强。</li>
+        <li><b>置信区间比点估计重要</b>：样本越大区间越窄。有可接受标准时，指导原则要求看<b>区间</b>是否达标。</li>
+      </ul></div>
+      <div><h3>容易被追问的细节</h3><ul>
+        <li><b>比例接近 100% 时</b>（比如 100 例全对），正态近似算出的区间会超过 100%，要用 <b>Wilson 法或精确法（Clopper-Pearson）</b>。</li>
+        <li><b>灵敏度和阳性符合率的区别</b>：对比的是<b>临床参考标准</b>才叫临床灵敏度、特异度；对比的是<b>已上市试剂</b>（它自己也会错），只能叫阳性 / 阴性符合率。</li>
+        <li><b>同一批样本比较两种试剂的阳性率</b>是配对设计，用 <b>McNemar 检验</b>（只看结果不一致的两格），不能用普通卡方。</li>
+      </ul></div>
+    </div>
+
+    <h3 class="sub-h" id="stat-roc">B2 ★ ROC 曲线和临界值</h3>
+    <ul class="plain">
+      <li><b>横轴 1 − 特异度，纵轴灵敏度</b>，每个点对应一个临界值，越靠左上角越好。</li>
+      <li><b>AUC</b>：0.5 等于瞎猜；0.5–0.7 较低；0.7–0.9 中等；&gt;0.9 较高。</li>
+      <li><b>选临界值</b>：默认取<b>约登指数最大</b>的点；但要按用途调：<b>排除诊断</b>（急诊排除心梗、血栓）要灵敏度高、NPV 高；<b>确诊或后面要做有创检查</b>的要特异度高。</li>
+      <li><b>比较两个指标的 AUC</b>：同一批病人用 <b>DeLong 检验</b>。</li>
+      <li><b>过拟合</b>：同一批数据里找临界值又评价，结果偏乐观，要用独立验证集，或 bootstrap、交叉验证。</li>
+      <li>指导原则要求：做了 ROC，最后还是要用<b>推荐的临界值</b>算灵敏度、特异度及其置信区间。</li>
+    </ul>
+
+    <h3 class="sub-h" id="stat-mc">B3 ★ 定量方法学比对：“r 高 ≠ 一致”的完整版</h3>
+    <ol class="steps">
+      <li><b>先画图</b>：散点图和差值图，看有没有离群点、偏差是不是随浓度变化。离群点<b>不能随意剔除</b>。</li>
+      <li><b>回归</b>：<b>最小二乘法</b>假设对比方法没有误差，两种方法都有误差时斜率会被低估；<b>Deming 回归</b>承认两边都有误差，需要误差比、假设正态；<b>Passing-Bablok 回归</b>是非参数，不要求正态、对离群值稳健，IVD 最常用。<br>判读：斜率 95% CI 包含 1 → 没有比例误差；截距 95% CI 包含 0 → 没有恒定误差。再算<b>医学决定水平处的预期偏倚</b> <span class="formula">(斜率−1)×Xc+截距</span>，和可接受偏倚比。</li>
+      <li><b>Bland-Altman 图</b>：差值对均值作图。平均差值 = <b>偏倚</b>；<b>95% 一致性界限 = 平均差值 ± 1.96 × 差值标准差</b>。例：平均差 0.3、标准差 0.5 → −0.68 到 1.28，这个范围临床能不能接受要事先定。差值随浓度变大时改用百分比差值或取对数。</li>
+      <li><b>相关系数 r</b>：只说明线性相关，不说明一致；<b>浓度范围越宽 r 越高</b>。指导原则也列为指标之一，但不能单独判断一致。</li>
+    </ol>
+    <p class="note2" style="margin-top:8px">软件：她会 R，可以说“方法学比对用 R 的 mcr 包做 Deming 和 Passing-Bablok，ROC 用 pROC 包（含 DeLong 检验）”。行业里也常用 SAS、MedCalc。</p>
+
+    <h3 class="sub-h" id="stat-n">B4 ★ 样本量：说得出由什么决定，会代一次公式</h3>
+    <p style="margin:0 0 10px;font-size:14px"><b>5 个因素</b>：评价指标的<b>预期值</b>、<b>可接受标准</b>、<b>Ⅰ类错误 α</b>、<b>Ⅱ类错误 β</b>（把握度 = 1 − β）、<b>预期脱落剔除率</b>。</p>
+    <div class="lessons">
+      <div><h3>公式一：单组目标值法</h3>
+        <p>有明确的临床可接受标准时用（指导原则给的方法）：</p>
+        <p style="margin:8px 0"><span class="formula" style="white-space:normal">n = [Z₁₋α/₂√(P₀(1−P₀)) + Z₁₋β√(Pᴛ(1−Pᴛ))]² ÷ (Pᴛ−P₀)²</span></p>
+        <p>P₀ 可接受标准，Pᴛ 预期值；α = 0.05 双侧时 Z = 1.96，β = 0.2 时 Z = 0.84。</p>
+        <p style="margin-top:6px"><b>指导原则示例</b>：阳性符合率可接受 85%、预期 90% → 约 <b>363 例阳性</b>；阴性符合率可接受 90%、预期 94% → 约 <b>388 例阴性</b>；合计约 <b>750 例</b>，按 10% 脱落至少入组约 <b>834 例</b>。</p></div>
+      <div><h3>公式二：只控制置信区间宽度</h3>
+        <p style="margin:8px 0"><span class="formula">n = Z²₁₋α/₂ × P(1−P) ÷ Δ²</span></p>
+        <p>P 预期值，Δ 允许误差（一般不超过 0.05）。</p>
+        <p style="margin-top:6px"><b>指导原则示例</b>：灵敏度预期 85%、Δ = 5% → 约 196 例阳性；特异度预期 90% → 约 139 例阴性；合计约 334 例，按 10% 脱落至少入组约 371 例。</p></div>
+      <div><h3>面试时要说出的结论</h3><ul>
+        <li>预期值越接近可接受标准，样本越多；</li>
+        <li>要求的把握度越高、α 越小，样本越多；</li>
+        <li>灵敏度的样本量指<b>阳性病例数</b>，低患病率的病难招，要多中心、在高发科室富集；</li>
+        <li>算出来的是<b>最低</b>样本量，还要覆盖各浓度段和各类人群。</li>
+      </ul></div>
+    </div>
+
+    <h3 class="sub-h" id="stat-test">B5 检验方法怎么选</h3>
+    <p class="note2" style="margin:0 0 8px">被追问“为什么用这个检验”时用。描述统计：正态用均数 ± 标准差；偏态用<b>中位数（四分位数间距）</b>。CRP、PCT、肿瘤标志物多是右偏分布</p>
+    <div class="tbl"><table>
+      <thead><tr><th style="width:9em">要回答的问题</th><th>条件满足（正态、方差齐）</th><th>不满足</th></tr></thead>
+      <tbody>
+        <tr><td>两组独立样本</td><td>独立样本 t 检验（方差不齐用 Welch t）</td><td>Mann-Whitney U 检验</td></tr>
+        <tr><td>同一对象前后 / 配对</td><td>配对 t 检验</td><td>Wilcoxon 符号秩检验</td></tr>
+        <tr><td>三组及以上</td><td>单因素方差分析 + 事后两两比较（如 Tukey）</td><td>Kruskal-Wallis + Dunn</td></tr>
+        <tr><td>两组率（四格表）</td><td colspan="2">Pearson 卡方（总例数 ≥40 且理论频数都 ≥5）；连续性校正卡方（总例数 ≥40，有理论频数在 1–5 之间）；<b>Fisher 确切概率法</b>（总例数 &lt;40 或有理论频数 &lt;1）</td></tr>
+        <tr><td>多组率</td><td>R×C 表卡方（理论频数 &lt;5 的格子不超过 1/5，且没有 &lt;1 的）</td><td>Fisher 确切概率法，或合理合并组别</td></tr>
+        <tr><td><b>配对的率</b>（同一批样本两种试剂）</td><td colspan="2"><b>McNemar 检验</b></td></tr>
+        <tr><td>两变量相关</td><td>Pearson 相关</td><td>Spearman 秩相关</td></tr>
+        <tr><td>多因素分析</td><td colspan="2">结局连续 → 线性回归；结局二分类 → <b>logistic 回归</b>（OR）；结局是生存时间 → <b>Cox 回归</b>（HR）</td></tr>
+        <tr><td>生存分析</td><td colspan="2">Kaplan-Meier 曲线 + log-rank 检验</td></tr>
+        <tr><td>一致性</td><td colspan="2">分类：Kappa（有序等级用加权 Kappa）；连续：组内相关系数 ICC、Bland-Altman</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note2" style="margin-top:8px">前提条件：正态性看 Shapiro-Wilk 和 Q-Q 图；方差齐性看 Levene 检验；观测要独立。多重比较：Bonferroni（α 除以比较次数，较保守）；<b>FDR 校正</b>（她课题用过）。</p>
+
+    <h3 class="sub-h" id="stat-concept">B6 统计概念：P 值、置信区间、两类错误、非劣效、偏倚</h3>
+    <div class="lessons">
+      <div><h3>基础概念</h3><ul>
+        <li><b>★ P 值</b>：假设“没有差异”成立时，得到当前或更极端结果的概率。<b>不是</b>“没有差异的概率”，也不反映差异大小。样本很大时没有临床意义的小差异也会 P &lt;0.05。</li>
+        <li><b>★ 95% 置信区间</b>：反复做同样的研究，约 95% 的区间包含真值。比 P 值多给了效应大小和精度。差值 CI 不含 0（比值 CI 不含 1）对应 P &lt;0.05。</li>
+        <li><b>Ⅰ类错误 α</b>：本来没差异判成有（假阳性结论）。<b>Ⅱ类错误 β</b>：本来有差异没发现。<b>把握度 = 1 − β</b>，一般要求 80% 或 90%。</li>
+        <li><b>统计学意义 ≠ 临床意义</b>：所以要事先定临床可接受标准。</li>
+      </ul></div>
+      <div><h3>★ 优效、非劣效、等效</h3><ul>
+        <li>事先根据临床意义定界值 Δ（如符合率差 5%），<b>必须事先写进方案，不能看了数据再定</b>。</li>
+        <li><b>非劣效</b>：新产品减对照的差值，95% CI <b>下限 &gt; −Δ</b>。</li>
+        <li><b>等效</b>：95% CI 完全落在 <b>−Δ 到 +Δ</b> 之间。</li>
+        <li><b>优效</b>：95% CI 下限 &gt; 0。器械和 IVD 注册常用非劣效或等效。</li>
+      </ul></div>
+      <div><h3>偏倚（诊断试验特有的答出来加分）</h3><ul>
+        <li>一般：选择偏倚、信息偏倚、混杂（用随机化、分层、多因素调整控制）。</li>
+        <li><b>谱偏倚</b>：只挑典型重病人和完全健康的人，灵敏度、特异度被高估。应连续纳入真实适用人群，包括轻症和易混淆的病。</li>
+        <li><b>部分证实偏倚</b>：只有阳性的人做了金标准。<b>合并偏倚</b>：金标准里包含了被评价的指标。<b>评阅偏倚</b>：判读时知道其他结果 → 所以要<b>盲法</b>。</li>
+        <li>诊断准确性研究的报告规范：<b>STARD</b>。无效、无法判读的结果要如实报告，不能悄悄删掉。相关不等于因果。</li>
+      </ul></div>
+    </div>
+
+    <h3 class="sub-h" id="stat-own">B7 她自己课题的统计：怎么和 IVD 接上</h3>
+    <ul class="plain">
+      <li>已有说法见问答库“你常用哪些统计方法”：Shapiro-Wilk → t 检验 / 方差分析 + Tukey，非参数 Wilcoxon / Kruskal-Wallis + Dunn，FDR 校正，区分技术重复和生物学重复。</li>
+      <li><b>可能追问：“38 例样本量是怎么定的？”</b><span class="fill">她本人确认真实情况后再说</span>。参考说法：“这是探索性的单细胞研究，样本量主要受临床样本获取和测序成本限制，没有做正式的样本量估算。如果是注册临床，我会按指导原则先确定评价指标的预期值和可接受标准，再用公式估算最低样本量。”</li>
+      <li><b>收回到 IVD 的一句</b>：“我的统计训练主要在基础研究和组学数据上，IVD 临床评价用的四格表、ROC、方法学比对我也系统学过。原理相通：先看前提条件再选方法，结论带置信区间，可接受标准事先定。”</li>
+    </ul>
+
+    <h3 class="sub-h" id="stat-en">英文术语表（JD 要求英语读写）</h3>
+    <div class="tbl"><table>
+      <thead><tr><th style="width:40%">中文</th><th>English</th></tr></thead>
+      <tbody>
+        <tr><td>体外诊断 / 预期用途 / 被测物</td><td>in vitro diagnostics (IVD) / intended use / analyte</td></tr>
+        <tr><td>样本 / 剩余样本</td><td>specimen / leftover (residual) specimen</td></tr>
+        <tr><td>血常规 / 血球仪 / 生化</td><td>complete blood count (CBC) / hematology analyzer / clinical chemistry</td></tr>
+        <tr><td>化学发光免疫分析 / 凝血 / 尿液分析</td><td>chemiluminescence immunoassay / coagulation / urinalysis</td></tr>
+        <tr><td>全实验室自动化 / 周转时间</td><td>total laboratory automation (TLA) / turnaround time (TAT)</td></tr>
+        <tr><td>参考区间 / 医学决定水平 / 临界值</td><td>reference interval / medical decision level / cut-off</td></tr>
+        <tr><td>精密度 / 重复性 / 再现性</td><td>precision / repeatability / reproducibility</td></tr>
+        <tr><td>正确度 / 偏倚 / 准确度</td><td>trueness / bias / accuracy</td></tr>
+        <tr><td>空白限 / 检出限 / 定量限</td><td>limit of blank (LoB) / limit of detection (LoD) / limit of quantitation (LoQ)</td></tr>
+        <tr><td>线性 / 干扰 / 携带污染 / 钩状效应</td><td>linearity / interference / carryover / hook effect</td></tr>
+        <tr><td>溯源性 / 校准品 / 质控品</td><td>metrological traceability / calibrator / control material</td></tr>
+        <tr><td>室内质控 / 室间质评</td><td>internal quality control (IQC) / external quality assessment (EQA)</td></tr>
+        <tr><td>灵敏度 / 特异度</td><td>sensitivity / specificity</td></tr>
+        <tr><td>阳性 / 阴性符合率</td><td>positive / negative percent agreement (PPA / NPA)</td></tr>
+        <tr><td>阳性 / 阴性预测值 / 似然比</td><td>positive / negative predictive value (PPV / NPV) / likelihood ratio</td></tr>
+        <tr><td>ROC 曲线 / 曲线下面积 / 一致性界限</td><td>receiver operating characteristic curve / area under the curve (AUC) / limits of agreement</td></tr>
+        <tr><td>置信区间 / 样本量 / 检验效能 / 非劣效界值</td><td>confidence interval / sample size / statistical power / non-inferiority margin</td></tr>
+        <tr><td>临床性能研究 / 性能评价报告</td><td>clinical performance study / performance evaluation report (PER)</td></tr>
+        <tr><td>科学有效性 / 分析性能 / 临床性能</td><td>scientific validity / analytical performance / clinical performance</td></tr>
+        <tr><td>上市后性能跟踪 / 公告机构</td><td>post-market performance follow-up (PMPF) / notified body</td></tr>
+        <tr><td>设计验证 / 设计确认</td><td>design verification / design validation</td></tr>
+        <tr><td>伦理委员会 / 知情同意</td><td>ethics committee (IRB) / informed consent</td></tr>
+        <tr><td>主要研究者 / 病例报告表 / 启动会 / 监查</td><td>principal investigator (PI) / case report form (CRF) / site initiation visit / monitoring</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note2" style="margin-top:10px">依据：《体外诊断试剂临床试验技术指导原则》（2021，第 72 号通告）；《体外诊断试剂分类规则》（2021）；迈瑞 CL-6000i / CL-1000i / BC-6800Plus 产品宣传册；Sepsis-3（2016）；第四版心肌梗死全球定义（2018）；ESC 心衰指南（2021）；中国 2 型糖尿病防治指南（2020）；中国血脂管理指南（2023）；CLSI EP05 / EP06 / EP07 / EP15 / EP17 / EP28。样本量示例按指导原则公式复算。</p>
+  </div>
+
+  <!-- 10 王牌经历 -->
   <div id="iv-assets">
-    <div class="sec-h"><h2><span class="no">08</span>她的王牌经历</h2><p>来自最新的个人经历资料库（11-26 版）。每道题都从这里挑一件真事来讲</p></div>
+    <div class="sec-h"><h2><span class="no">10</span>她的王牌经历</h2><p>来自最新的个人经历资料库（11-26 版）。每道题都从这里挑一件真事来讲</p></div>
     <div class="callout ok"><b>一句话定位：</b>懂临床（八年制 + 执业医师资格），做过临床研究执行（ChiCTR 注册研究 + 38 例队列），能独立分析数据（10 万多个细胞的单细胞数据），能对临床专家讲清楚（学术年会口头报告 + 约 10 场会议汇报 PPT）。</div>
     <div class="assets">
       <article>
@@ -1040,9 +1440,9 @@ ul.chk .t{font:12px var(--mono);color:var(--faint);margin-left:6px;white-space:n
     </div>
   </div>
 
-  <!-- 09 自我介绍 -->
+  <!-- 11 自我介绍 -->
   <div id="iv-intro">
-    <div class="sec-h"><h2><span class="no">09</span>自我介绍</h2><p>开场几乎一定会被要求。已按资料库填好真实信息，念熟，不要背得像念稿</p></div>
+    <div class="sec-h"><h2><span class="no">11</span>自我介绍</h2><p>开场几乎一定会被要求。已按资料库填好真实信息，念熟，不要背得像念稿</p></div>
     <div class="script">
       <span class="tag">1 分钟版（约 330 字，默认用这个）</span>
       <p>面试官您好，我叫<span class="fill">〔姓名〕</span>，中南大学湘雅医学院临床医学八年制，今年 8 月获得临床医学博士学位，方向是运动医学，已取得执业医师资格。</p>
@@ -1066,7 +1466,7 @@ ul.chk .t{font:12px var(--mono);color:var(--faint);margin-left:6px;white-space:n
 
   <!-- 10 问答库 -->
   <div id="iv-qa">
-    <div class="sec-h"><h2><span class="no">10</span>问答库</h2><p>标<span class="pill hard" style="font-size:11px;padding:0 6px">高频</span>的优先练。参考答法已经换成她的真实经历，<span class="fill">黄色</span>部分要她本人补</p></div>
+    <div class="sec-h"><h2><span class="no">12</span>问答库</h2><p>标<span class="pill hard" style="font-size:11px;padding:0 6px">高频</span>的优先练。参考答法已经换成她的真实经历，<span class="fill">黄色</span>部分要她本人补</p></div>
     <div class="qa-tools">
       <button class="btn" type="button" id="qaRandom">随机抽一题</button>
       <button class="btn" type="button" id="qaOpenAll">全部展开</button>
@@ -1168,11 +1568,11 @@ ul.chk .t{font:12px var(--mono);color:var(--faint);margin-left:6px;white-space:n
         <p class="why">往届面经原题。面试官看思路是否完整，不要求标准答案。按下面的框架说，举一个具体产品，比如一款新的化学发光 PCT 试剂。</p>
         <ol class="steps">
           <li><b>明确目的和预期用途</b>：用在什么人群、什么临床场景（比如脓毒症辅助诊断）；是定性还是定量。</li>
-          <li><b>选对比方法</b>：境内已注册的同类主流试剂，或者临床参考标准（比如临床诊断结果）。</li>
-          <li><b>设计</b>：多家临床试验机构（按管理类别，通常不少于 2–3 家），同一份样本两种方法同时检测，检测人员对另一种方法的结果设盲。</li>
-          <li><b>样本</b>：浓度覆盖整个测量区间，尤其是<b>医学决定水平</b>附近；包括目标疾病和容易混淆的疾病，以及可能的干扰样本（溶血、脂血、黄疸）；多用剩余样本，伦理批准后可以免知情同意。</li>
-          <li><b>样本量</b>：按统计公式算（基于预期的符合率或灵敏度、可接受的置信区间下限），满足指导原则的最低要求。</li>
-          <li><b>统计分析</b>：定量看回归分析、Bland-Altman 和偏倚；定性看阳性 / 阴性符合率和 Kappa，都给 95% 置信区间；不一致的样本要复核并分析原因。</li>
+          <li><b>选对比方法</b>：首选临床参考标准（比如临床诊断结果），算临床灵敏度、特异度；境内已有同类产品时，也可以和已上市的主流试剂比，算阳性、阴性符合率。</li>
+          <li><b>设计</b>：多家临床试验机构（第二类产品不少于 2 家，第三类或新研制产品不少于 3 家），同一份样本两种方法同时检测，检测人员对另一种方法的结果设盲。</li>
+          <li><b>样本</b>：浓度覆盖整个测量区间，尤其是<b>医学决定水平</b>附近；包括目标疾病和容易混淆的疾病，以及可能的干扰样本（溶血、脂血、黄疸）；多用剩余样本，能否免知情同意由伦理委员会决定；<b>样本不能随意剔除</b>，剔除标准事先写进方案。</li>
+          <li><b>样本量</b>：按统计公式算（基于预期的符合率或灵敏度、可接受标准、α 和 β、脱落率），见<a href="#stat-n">样本量</a>。</li>
+          <li><b>统计分析</b>：定量看回归分析、Bland-Altman 和偏倚；定性看阳性 / 阴性符合率和 Kappa，都给 95% 置信区间；不一致的样本要复核并分析原因，但<b>复核结果不纳入原来的统计</b>。</li>
           <li><b>质量控制</b>：培训研究者，仪器校准和质控，数据核查，监查。</li>
           <li><b>报告</b>：写临床试验报告支持注册；发现的问题反馈给研发改进。</li>
         </ol>
@@ -1190,10 +1590,110 @@ ul.chk .t{font:12px var(--mono);color:var(--faint);margin-left:6px;white-space:n
         <p class="dont">准备一个追问：“为什么用这个检验，不用那个？”答出前提条件（正态性、方差齐性、样本量）就行。</p>
       </div></details>
       <details class="qa"><summary>临床试验中，试验试剂和对比试剂结果不一致怎么办？</summary><div class="a">
-        <p class="say">首先不能随便剔除。先查有没有操作或样本问题（样本质量、保存条件、溶血等），按方案规定的方法复测，必要时用第三种方法或临床诊断结果判断哪个对。所有不一致的样本都要如实记录、统计，并在报告里分析原因。如果不一致集中在某个浓度段或某类样本，就要反馈给研发，可能是产品需要改进的地方，这也是临床工程师“推动临床性能问题改进”的价值。</p>
+        <p class="say">首先不能随便剔除。先查有没有操作或样本问题（样本质量、保存条件、溶血等），按方案规定的方法复测，必要时用第三种方法或临床诊断结果判断哪个对，但这部分复核结果只用来解释原因，<b>不能拿来改写原来的统计结果</b>（指导原则原文要求）。所有不一致的样本都要如实记录、统计，并在报告里分析原因。如果不一致集中在某个浓度段或某类样本，就要反馈给研发，可能是产品需要改进的地方，这也是临床工程师“推动临床性能问题改进”的价值。</p>
       </div></details>
       <details class="qa"><summary>参考区间和医学决定水平有什么区别？</summary><div class="a">
         <p class="say">参考区间是健康人群 95% 的分布范围，用来判断结果是否“正常”；医学决定水平是对临床决策有意义的浓度点，比如诊断心梗用的肌钙蛋白第 99 百分位上限、诊断糖尿病的 HbA1c 6.5%。在方法学比对里，医学决定水平附近的准确性最重要。</p>
+      </div></details>
+    </div>
+
+    <div class="qa-group" id="qa-g7">
+      <h3>三（续）IVD 追问：平台原理、质控、需求调研</h3>
+      <details class="qa"><summary><span class="hot">高频</span>一份血常规报告，你怎么看？</summary><div class="a">
+        <p class="say">我会按三系看。<b>白细胞</b>：先看总数，再看分类，中性粒细胞升高多见于细菌感染，淋巴细胞升高多见于病毒感染，嗜酸性粒细胞升高要想到过敏和寄生虫，还要注意有没有原始细胞、异型淋巴细胞的报警。<b>红细胞</b>：看血红蛋白判断有没有贫血，再用 MCV 分型，小细胞想到缺铁和地中海贫血，大细胞想到维生素 B12 和叶酸缺乏，RDW 能帮助区分缺铁和地贫。<b>血小板</b>：看数量，降低时先排除 EDTA 引起的假性减少，看涂片有没有聚集。仪器有报警或结果异常，要按复检规则推片镜检，最后结合临床。</p>
+      </div></details>
+      <details class="qa"><summary><span class="hot">高频</span>细菌感染和病毒感染，检验上怎么区分？</summary><div class="a">
+        <p class="say">没有一个指标能单独确定，要组合着看。细菌感染常见白细胞和中性粒细胞升高，CRP 明显升高，全身感染时 PCT 也会升高；病毒感染白细胞常正常或偏低，淋巴细胞比例高，CRP 正常或轻度升高，但 SAA 往往升高。所以 CRP 和 SAA 联合：两个都高倾向细菌，SAA 高而 CRP 不高倾向病毒。迈瑞的血球仪一管血就能同时出血常规、CRP 和 SAA，儿科门诊特别实用。确诊还是要靠病原学。</p>
+      </div></details>
+      <details class="qa"><summary><span class="hot">高频</span>化学发光是什么原理？夹心法和竞争法有什么区别？</summary><div class="a">
+        <p class="say">化学发光免疫分析是把抗原抗体反应和发光反应结合起来：用标记物标记抗体或抗原，反应后加底物发光，用光信号强弱反映浓度。大分子比如 TSH、肌钙蛋白、PCT 用<b>双抗体夹心法</b>，信号和浓度成正比；小分子比如 FT4、25-羟维生素 D、激素和药物，只有一个抗原位点，用<b>竞争法</b>，信号和浓度成反比。发光体系有酶促化学发光、直接化学发光和电化学发光三类。从公开资料看，迈瑞的 CL 系列是磁微粒分离加碱性磷酸酶标记、AMPPD 底物的酶促化学发光。</p>
+        <p class="dont">避坑：迈瑞具体用什么体系，说“从公开资料看”。</p>
+      </div></details>
+      <details class="qa"><summary><span class="hot">高频</span>什么是 HOOK 效应？怎么发现和避免？</summary><div class="a">
+        <p class="say">HOOK 效应也叫高剂量钩状效应，主要见于一步法双抗体夹心。待测物浓度极高时，把捕获抗体和标记抗体同时占满，形成不了“夹心”，结果反而偏低，甚至假阴性，常见于 hCG、PCT、铁蛋白、催乳素和一些肿瘤标志物。发现方法是结果和临床明显不符时把样本稀释后重测，稀释后反而升高就说明有 HOOK。产品上可以用两步法、扩大线性范围、仪器自动识别并稀释来避免，研发时要做 HOOK 研究，在说明书写明不出现 HOOK 的最高浓度。</p>
+      </div></details>
+      <details class="qa"><summary>免疫检测结果和临床表现对不上，可能是什么原因？</summary><div class="a">
+        <p class="say">我会按分析前、分析中和病人自身因素来查。分析前：采血时间、抗凝剂用得对不对、有没有溶血脂血、样本放太久、是不是在输液那一侧采的血。分析中：质控是否在控，校准和试剂批号，HOOK 效应。病人自身的干扰：嗜异性抗体、类风湿因子、人抗鼠抗体会让夹心法出现假阳性，大剂量生物素会干扰用生物素—链霉亲和素体系的检测。处理方法：稀释看线性、加阻断剂、换一个平台测、问清用药史。如果同类问题集中出现，就要反馈给研发，这正是 JD 里写的“推动临床性能问题改进”。</p>
+      </div></details>
+      <details class="qa"><summary><span class="hot">高频</span>高敏肌钙蛋白和普通肌钙蛋白有什么区别？0/1 小时流程是什么？</summary><div class="a">
+        <p class="say">高敏肌钙蛋白有两个标准：在第 99 百分位上限处，检测的变异系数不超过 10%；健康人里至少一半能测出数值。好处是能更早、更准地发现心肌损伤。按第四版心梗定义，诊断要看肌钙蛋白的动态升高或降低，至少一次超过第 99 百分位上限，同时有缺血证据。0/1 小时流程是就诊时和 1 小时后各测一次，按就诊值和 1 小时的变化量把病人分成排除、确诊、继续观察三类。阈值由每个厂家的检测方法决定，所以每个 hs-cTn 产品都要通过临床研究确定自己的 99 百分位和流程阈值。</p>
+      </div></details>
+      <details class="qa"><summary>为什么不同品牌的肌钙蛋白结果不能直接比？</summary><div class="a">
+        <p class="say">因为肌钙蛋白 I 还没有完全标准化：各家用的抗体识别的位点不同，校准品的溯源也不同，同一份样本在不同平台上数值可以差好几倍。所以每个检测都要有自己的第 99 百分位上限和流程阈值；同一个病人动态监测要尽量用同一个平台；医院换平台时，要重新验证参考区间并告知临床。</p>
+      </div></details>
+      <details class="qa"><summary>NT-proBNP 结果怎么解读？哪些因素会影响？</summary><div class="a">
+        <p class="say">NT-proBNP 主要用来排除和诊断心衰，排除价值最大：非急性情况下低于 125 pg/mL，急性呼吸困难时低于 300 pg/mL，基本可以排除心衰。急性心衰的诊断阈值按年龄分：50 岁以下 450，50 到 75 岁 900，75 岁以上 1800 pg/mL。年龄大、肾功能不全、房颤会让它升高，肥胖会让它偏低。另外，用沙库巴曲缬沙坦的病人 BNP 会被药物抬高，要看 NT-proBNP。</p>
+      </div></details>
+      <details class="qa"><summary>PCT 怎么指导抗生素使用？</summary><div class="a">
+        <p class="say">PCT 主要做三件事：判断是不是细菌感染、评估严重程度、指导什么时候停抗生素。大致分层：0.05 ng/mL 以下正常，0.5 到 2 可能有全身感染，2 以上很可能是脓毒症。停药方面，PCT 降到 0.5 以下，或者比峰值下降 80% 以上，结合临床可以考虑停。要注意，大手术、严重创伤、烧伤后 PCT 也会升高，所以骨科大手术后要看动态变化，不能只看一次。</p>
+      </div></details>
+      <details class="qa"><summary>溶血会影响哪些检验结果？</summary><div class="a">
+        <p class="say">溶血时红细胞里的东西释放出来，钾、乳酸脱氢酶、AST 会假性升高，血红蛋白的颜色还会干扰比色测定。常见原因是采血不顺、针头太细、用力摇晃、运输震荡。处理方法是标本拒收或备注，重新采血。产品研发时要做溶血、脂血、黄疸的干扰试验，说明书写清楚能耐受的程度。</p>
+      </div></details>
+      <details class="qa"><summary><span class="hot">高频</span>精密度、正确度、准确度有什么区别？</summary><div class="a">
+        <p class="say">用打靶来比喻：几枪打得集中不集中是精密度，用 CV 表示，反映随机误差；平均落点离靶心多远是正确度，用偏倚表示，反映系统误差；单枪离靶心多近是准确度，是两者的综合，可以用“偏倚的绝对值 + 1.65 倍 CV”估计总误差，再和允许总误差比。研发里精密度一般按 CLSI EP05 做，正确度和参考方法或参考物质比较。</p>
+      </div></details>
+      <details class="qa"><summary>检出限、定量限是什么？</summary><div class="a">
+        <p class="say">空白限是测空白样本可能得到的最高值；检出限是能和空白区分开、可靠检出的最低浓度；定量限是能满足准确度要求、能报出具体数值的最低浓度，三者从小到大。高敏肌钙蛋白、PCT 这类要在低浓度做临床判断的项目，这几个指标特别关键。</p>
+      </div></details>
+      <details class="qa"><summary><span class="hot">高频</span>室内质控失控了怎么办？</summary><div class="a">
+        <p class="say">先看违反的是哪条 Westgard 规则：1-3s、R-4s 多提示随机误差，2-2s、4-1s 多提示系统误差，1-2s 只是警告。失控后先暂停发报告，再依次查质控品、试剂（有没有过期、是否换了批号）、校准、仪器状态。纠正后重测质控，在控后再评估失控期间的病人样本要不要重测。全过程要记录。</p>
+      </div></details>
+      <details class="qa"><summary><span class="hot">高频</span>设计验证和设计确认有什么区别？JD 里的“临床确认”指什么？</summary><div class="a">
+        <p class="say">设计验证回答“产品做对了没有”，看是否满足设计输入，比如精密度、线性、检出限，多数在实验室完成。设计确认回答“做的是不是对的产品”，要在真实场景、由真实用户、用真实样本，确认产品满足临床需求和预期用途。JD 里写的“完成产品和功能的临床确认”属于设计确认，注册临床试验也是确认的一部分。</p>
+      </div></details>
+      <details class="qa"><summary><span class="hot">高频</span>如果让你为一款 IVD 产品做临床需求调研，你会怎么做？</summary><div class="a">
+        <p class="why">考察：JD 第 1 条“临床需求调研和澄清”。要有步骤，最好带一个例子。</p>
+        <p class="say">我会分四步。第一，先做功课：读指南、文献和竞品资料，弄清这个项目用在什么疾病、诊疗的哪个环节。第二，去医院访谈不同的人：临床医生关心结果怎么帮助诊断和治疗，检验科关心通量、出结果的时间、操作和质控，护士关心采血，设备科关心成本和维护，最好到现场看他们的工作流程。第三，把听到的整理成需求清单，分清“必须有”和“有了更好”，再用数据核实，比如门诊量、样本量、现在多久出结果。第四，转成研发能执行的设计输入，产品出来后再回到临床做确认。举个例子：儿科发热门诊，孩子采血难、家长着急，一管末梢血同时出血常规、CRP 和 SAA，能少扎一针、更快出结果，这就是从临床场景里来的需求。</p>
+      </div></details>
+      <details class="qa"><summary>怎么评价一个新的检验指标有没有临床价值？</summary><div class="a">
+        <p class="say">我会分四层看。第一，分析有效性：测得准不准、稳不稳。第二，临床有效性：能不能区分有病和没病，看灵敏度、特异度、AUC，最好在独立人群里验证。第三，增量价值：在现有指标和临床评分的基础上，加上它能不能多诊断出病人，可以看 AUC 提高多少、净重分类改善和决策曲线。第四，临床效用和经济性：用了它能不能改变临床决策、改善病人结局、节省费用。集采之后，产品比的就是这些证据。</p>
+      </div></details>
+      <details class="qa"><summary>注册临床试验和上市后的临床研究有什么不同？</summary><div class="a">
+        <p class="say">注册临床的目的是拿注册证，按指导原则和器械 GCP 做，证明产品的临床性能，设计上多是和参考标准或已上市产品比较，样本量要按统计估算，质控要求严格。上市后研究的目的更广：扩展新的适用人群和用途、积累真实世界证据、做学术和临床价值研究、发现注册时没暴露的问题。迈瑞社招 JD 里写的“临床科研和学术合作”“临床应用案例库”就属于上市后这一块。</p>
+      </div></details>
+      <details class="qa"><summary>欧盟 IVDR 和国内注册有什么不同？</summary><div class="a">
+        <p class="say">IVDR 把 IVD 分成 A 到 D 四类，大约八成产品需要公告机构审核，比原来严格很多。它要求的性能评价包括科学有效性、分析性能和临床性能三部分，形成性能评价报告，上市后还要持续做性能跟踪。国内注册更强调按国内指导原则、在中国人群里做临床试验，第三类产品至少 3 家机构。迈瑞一半以上收入来自海外，两套要求临床工程师都要懂。</p>
+        <p class="dont">避坑：细节记不准就讲到“三部分”和“更严格”为止。</p>
+      </div></details>
+    </div>
+
+    <div class="qa-group" id="qa-g8">
+      <h3>三（续）统计追问</h3>
+      <details class="qa"><summary><span class="hot">高频</span>P 值是什么意思？P &lt;0.05 说明什么？</summary><div class="a">
+        <p class="say">P 值是在“没有差异”的假设成立时，得到当前或更极端结果的概率。P 小于 0.05 说明如果真没有差异，出现这样的结果不太可能，所以拒绝“没有差异”的假设。但要注意三点：P 值不是“没有差异的概率”；它不反映差异有多大，样本量很大时很小的差异也会显著；统计学显著不等于有临床意义，所以还要看效应大小和置信区间。</p>
+      </div></details>
+      <details class="qa"><summary><span class="hot">高频</span>置信区间怎么理解？为什么指导原则要求报告 95% 置信区间？</summary><div class="a">
+        <p class="say">95% 置信区间是说，反复做同样的研究，大约 95% 的区间会包含真实值。它比 P 值多给了效应大小和估计精度。比如 90 例里测对 85 例，和 900 例里测对 850 例，灵敏度都是 94.4%，但后者的区间窄得多、更可信。有可接受标准时，要看置信区间的下限是否达标，不能只看点估计。</p>
+      </div></details>
+      <details class="qa"><summary><span class="hot">高频</span>灵敏度 95% 的试剂，测出阳性就是 95% 有病吗？</summary><div class="a">
+        <p class="say">不是。灵敏度是“有病的人里多少测出阳性”，而“阳性的人里多少真有病”是阳性预测值，它取决于人群的患病率。比如灵敏度、特异度都是 90% 的试剂，在患病率 25% 的就诊人群里，阳性预测值是 75%；拿到患病率 1% 的体检人群，阳性预测值只有约 8%。所以评价试剂一定要说明人群，用于筛查的产品对特异度要求更高。</p>
+      </div></details>
+      <details class="qa"><summary><span class="hot">高频</span>同一批样本用两种试剂检测，比较阳性率用什么检验？</summary><div class="a">
+        <p class="say">这是配对设计，用 McNemar 检验，不能用普通卡方。McNemar 只看两种方法结果不一致的那两格，也就是 A 阳 B 阴和 A 阴 B 阳的例数，看两者的差别是否有统计学意义。两种方法的一致性，用阳性符合率、阴性符合率和 Kappa 来描述。</p>
+      </div></details>
+      <details class="qa"><summary><span class="hot">高频</span>IVD 临床试验的样本量怎么算？</summary><div class="a">
+        <p class="say">由五个因素决定：评价指标的预期值、可接受标准、Ⅰ类错误、Ⅱ类错误和预期脱落率。有明确的可接受标准时，指导原则用单组目标值法公式估算。比如阳性符合率可接受标准 85%、预期 90%，α 双侧 0.05、把握度 80%，算出来需要约 363 例阳性；阴性也同样算，两者相加，再按脱落率放大。预期值离可接受标准越近，需要的样本越多。另外，灵敏度的样本量指的是阳性病例数，患病率低的病要靠多中心、在高发科室富集病例。</p>
+        <p class="note2">公式和示例见<a href="#stat-n">医学统计 B4</a>。</p>
+      </div></details>
+      <details class="qa"><summary>什么是非劣效试验？</summary><div class="a">
+        <p class="say">非劣效试验要证明新产品“不比对照差太多”。事先根据临床意义定一个非劣效界值，比如符合率相差 5%。试验结束后算新产品减对照的差值和它的 95% 置信区间，下限大于负的界值，就可以说非劣效。等效要求置信区间完全落在正负界值之间，优效要求下限大于 0。界值必须事先写进方案。</p>
+      </div></details>
+      <details class="qa"><summary>Kappa 是什么？有什么局限？</summary><div class="a">
+        <p class="say">Kappa 衡量两种方法分类结果的一致性，扣除了偶然一致的部分。一般大于 0.75 认为一致性好，0.4 到 0.75 中等，小于 0.4 较差。局限是受阳性率影响：阳性率很高或很低时，即使总符合率很高，Kappa 也可能偏低，所以要和阳性、阴性符合率一起报告。</p>
+      </div></details>
+      <details class="qa"><summary>logistic 回归的 OR 怎么解释？</summary><div class="a">
+        <p class="say">logistic 回归用于二分类结局，比如有没有术后感染。OR 是比值比，OR 等于 2 表示暴露组发生结局的比值是非暴露组的 2 倍，95% 置信区间不包含 1 才有统计学意义。多因素 logistic 回归可以同时调整年龄、性别等混杂因素。结局发生率低时，OR 近似等于相对危险度。</p>
+      </div></details>
+      <details class="qa"><summary>诊断试验研究里最常见的偏倚是什么？怎么避免？</summary><div class="a">
+        <p class="say">最常见的是谱偏倚：如果只挑典型的重病人和完全健康的人，两组差别很大，灵敏度、特异度会被高估，到真实临床遇到轻症和容易混淆的疾病就不准了。避免办法是连续纳入真实的适用人群，包括轻症、早期和容易混淆的疾病。还有部分证实偏倚（只有阳性的人做了金标准）、合并偏倚（金标准里包含了被评价的指标）和评阅偏倚（判读时没有设盲），所以指导原则要求盲法。</p>
+      </div></details>
+      <details class="qa"><summary>数据不服从正态分布怎么办？</summary><div class="a">
+        <p class="say">先用 Shapiro-Wilk 检验和 Q-Q 图确认。不服从正态有三种处理：一是数据转换，很多检验指标比如 CRP、PCT 是右偏的，取对数后常接近正态；二是用非参数检验，两组用 Mann-Whitney U，多组用 Kruskal-Wallis；三是样本量很大时，t 检验本身也比较稳健。描述时改用中位数和四分位数间距。</p>
+      </div></details>
+      <details class="qa"><summary>你的 38 例队列，样本量是怎么定的？</summary><div class="a">
+        <p class="why">考察：统计意识。<span class="fill">她本人确认真实情况后再用</span></p>
+        <p class="say">这是探索性的单细胞研究，样本量主要受临床样本获取和测序成本限制，没有做正式的样本量估算。如果是注册临床，我会按指导原则先确定评价指标的预期值和可接受标准，再用公式估算最低样本量，并考虑脱落率。</p>
       </div></details>
     </div>
 
@@ -1285,7 +1785,7 @@ ul.chk .t{font:12px var(--mono);color:var(--faint);margin-left:6px;white-space:n
 
   <!-- 11 期望薪资专项 -->
   <div id="iv-salary">
-    <div class="sec-h"><h2><span class="no">11</span>期望薪资专项训练</h2><p>第一轮就可能问。按三步走回答，追问对练至少出声练三遍</p></div>
+    <div class="sec-h"><h2><span class="no">13</span>期望薪资专项训练</h2><p>第一轮就可能问。按三步走回答，追问对练至少出声练三遍</p></div>
     <div class="sal-nums">
       <div class="say-num"><small>开口区间（说出口）</small><span class="mono">30–35 万</span><small>税前年包；按月说是 2.2–2.5 万</small></div>
       <div><small>心里目标</small><span class="mono">≈30 万</span><small>拿到这个数就可以签</small></div>
@@ -1367,7 +1867,7 @@ ul.chk .t{font:12px var(--mono);color:var(--faint);margin-left:6px;white-space:n
 
   <!-- 12 反问面试官 -->
   <div id="iv-ask">
-    <div class="sec-h"><h2><span class="no">12</span>反问面试官</h2><p>最后一定会问“你有什么问题吗”，<b>不要说“没有”</b>。挑 2–3 个</p></div>
+    <div class="sec-h"><h2><span class="no">14</span>反问面试官</h2><p>最后一定会问“你有什么问题吗”，<b>不要说“没有”</b>。挑 2–3 个</p></div>
     <div class="lessons">
       <div><h3>适合专业面问的</h3><ul>
         <li>这个岗位目前主要负责哪条产品线？血球、生化还是免疫？</li>
