@@ -2936,7 +2936,7 @@ ul.chk .t{font:12px var(--mono);color:var(--faint);margin-left:6px;white-space:n
   </div><!-- /iv-layout -->
 </section>
 
-<div class="foot"><span>数据核对于 2026-11-22</span><span>“滚动 / 招满为止”的岗位，报名前先打电话问还空不空</span></div>
+<div class="foot"><span>数据核对于 2026-11-22</span><span>“滚动 / 招满为止”的岗位，报名前先打电话问还空不空</span><span>本站会记录访问时间、IP 和设备类型，仅站长可见，保留约 30 天</span></div>
 </div>
 
 <script>
@@ -3147,6 +3147,8 @@ async function toggleMark(key,f){
 (function(){
   if(!window.supabase||SUPABASE_URL.indexOf('http')!==0){setStatus('off');return}
   sync.sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  // 访问记录：只在线上网址记，本地预览不记；IP 由数据库端读取，记不上也不影响页面
+  if(location.hostname.endsWith('.github.io'))sync.sb.rpc('log_visit').then(()=>{},()=>{});
   setStatus('loading');
   setTimeout(()=>{if(sync.conn==='loading')setStatus('slow')},10000);
   load();
